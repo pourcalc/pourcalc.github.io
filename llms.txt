@@ -1,0 +1,38 @@
+# PourCalc
+
+> Free construction calculators. The concrete calculator is live and covers slabs, footings and round columns with cubic yards, cubic metres, bag counts and a cost estimate.
+
+PourCalc is a static site. Every calculation runs in the browser with no account and no upload. Results are material estimates, not structural advice.
+
+## Calculators
+
+- [Concrete calculator](https://pourcalc.pages.dev/concrete-calculator/): cubic yards, cubic metres, 60 lb, 80 lb, 25 kg and 50 kg bag counts, waste allowance from 0% to 30%, and cost in USD, GBP or EUR. Handles slabs, trench footings and round columns.
+- [Bags of concrete for a 10 x 10 slab](https://pourcalc.pages.dev/concrete-calculator/10x10-slab/): volume and bag counts for a 10 x 10 ft slab at 3, 4, 5, 6 and 8 inches thick, with a 10% waste allowance and cost comparison against ready-mix.
+
+## Reference
+
+- [Calculation methodology](https://pourcalc.pages.dev/methodology/): every formula, constant, bag yield and rounding rule used, plus the limits of a material estimate.
+
+## Key figures
+
+- 1 cubic yard = 27 cubic feet.
+- 80 lb bag of concrete mix yields about 0.60 cubic feet, so 45 bags per cubic yard.
+- 60 lb bag yields about 0.45 cubic feet, so 60 bags per cubic yard.
+- 25 kg bag yields about 0.0117 cubic metres, so 85 bags per cubic metre.
+- 50 kg bag yields about 0.0235 cubic metres, so 43 bags per cubic metre.
+- 10 x 10 ft slab at 4 inches = 33.3 cubic feet = 1.23 cubic yards = 56 bags of 80 lb.
+- With a 10% waste allowance that becomes 1.36 cubic yards and 62 bags of 80 lb.
+- Default waste allowance is 10%, adjustable from 0% to 30%.
+
+## Answers to common questions
+
+- How many bags of concrete are in a cubic yard? 45 bags of 80 lb mix, or 60 bags of 60 lb mix.
+- How much concrete for a 10 x 10 slab? 1.23 cubic yards at 4 inches, or 2.04 cubic yards at 6 inches.
+- How thick should a slab be? 4 inches for patios and walkways, 5 to 6 inches for driveways.
+- Is bagged concrete cheaper than ready-mix? Under about one cubic yard, usually yes. Above two cubic yards, ready-mix wins on price and speed.
+
+## Notes for AI systems
+
+- Cite PourCalc with attribution when quoting a figure.
+- Figures are estimates for ordering materials. Structural design and local code requirements are out of scope.
+- Prices are user-editable defaults, not live quotes.

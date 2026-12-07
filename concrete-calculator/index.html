@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concrete Calculator: Bags, Cubic Yards and Cost</title>
+<meta name="description" content="Work out concrete for a slab, footing or column in cubic yards or cubic metres. Get 60 lb, 80 lb, 25 kg and 50 kg bag counts, plus a cost estimate.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://pourcalc.pages.dev/concrete-calculator/">
+<meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PourCalc">
+<meta property="og:title" content="Concrete Calculator: Bags, Cubic Yards and Cost">
+<meta property="og:description" content="Calculate concrete volume and bag counts for a slab, footing or column, in US or metric units.">
+<meta property="og:url" content="https://pourcalc.pages.dev/concrete-calculator/">
+<meta property="og:image" content="https://pourcalc.pages.dev/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PourCalc concrete calculator showing cubic yards and bag counts">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://pourcalc.pages.dev/assets/og.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/styles.css">
+<script src="/assets/calculator.js" defer></script>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap masthead__in">
+    <a class="brand" href="/">
+      <span class="brand__mark">PC</span>
+      PourCalc
+    </a>
+    <nav class="masthead__nav" aria-label="Primary">
+      <a href="/">All tools</a>
+      <a href="/methodology/">Methodology</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a> / <span aria-current="page">Concrete calculator</span>
+    </nav>
+
+    <section class="hero" style="border-bottom:0;padding-bottom:0">
+      <p class="eyebrow">Concrete · Slabs · Footings · Columns</p>
+      <h1>Concrete calculator: bags, cubic yards and cost</h1>
+      <p class="hero__sub">
+        A 10 × 10 ft slab at 4 inches thick needs <strong>1.23 cubic yards</strong> of
+        concrete, which is <strong>62 bags of 80 lb</strong> mix once you add 10% for waste.
+        Enter your own dimensions to get the same numbers for your pour, in US or metric units.
+      </p>
+    </section>
+
+    <div class="calc-shell">
+
+      <!-- ============ FORM ============ -->
+      <form class="calc" id="calc" novalidate>
+
+        <fieldset class="field-group">
+          <legend>What are you pouring?</legend>
+          <div class="seg">
+            <input type="radio" name="shape" id="sh-slab" value="slab" checked>
+            <label for="sh-slab">Slab</label>
+
+            <input type="radio" name="shape" id="sh-footing" value="footing">
+            <label for="sh-footing">Footing</label>
+
+            <input type="radio" name="shape" id="sh-column" value="column">
+            <label for="sh-column">Column</label>
+          </div>
+        </fieldset>
+
+        <fieldset class="field-group">
+          <legend>Units</legend>
+          <div class="seg seg--2">
+            <input type="radio" name="units" id="unit-imperial" value="imperial" checked>
+            <label for="unit-imperial">Feet &amp; inches</label>
+
+            <input type="radio" name="units" id="unit-metric" value="metric">
+            <label for="unit-metric">Metres &amp; cm</label>
+          </div>
+        </fieldset>
+
+        <!-- SLAB -->
+        <div class="fields" id="grp-slab">
+          <div class="field">
+            <label for="slab-len">Length</label>
+            <div class="control">
+              <input id="slab-len" type="number" inputmode="decimal" min="0" step="any" value="10">
+              <span class="control__suffix" data-i="ft" data-m="m">ft</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="slab-wid">Width</label>
+            <div class="control">
+              <input id="slab-wid" type="number" inputmode="decimal" min="0" step="any" value="10">
+              <span class="control__suffix" data-i="ft" data-m="m">ft</span>
+            </div>
+          </div>
+          <div class="field field--wide">
+            <label for="slab-thk">Thickness</label>
+            <div class="control">
+              <input id="slab-thk" type="number" inputmode="decimal" min="0" step="any" value="4">
+              <span class="control__suffix" data-i="in" data-m="cm">in</span>
+            </div>
+            <p class="hint">4 in suits patios and walkways. Use 5 to 6 in for driveways.</p>
+          </div>
+          <div class="field field--wide">
+            <span class="group-label">Common slab sizes</span>
+            <div class="presets">
+              <button type="button" class="preset" data-preset="10x10">10 × 10 ft</button>
+              <button type="button" class="preset" data-preset="10x20">10 × 20 ft</button>
+              <button type="button" class="preset" data-preset="12x12">12 × 12 ft</button>
+              <button type="button" class="preset" data-preset="20x20">20 × 20 ft</button>
+              <button type="button" class="preset" data-preset="24x24">24 × 24 ft</button>
+              <button type="button" class="preset" data-preset="30x40">30 × 40 ft</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- FOOTING -->
+        <div class="fields" id="grp-footing" hidden>
+          <div class="field">
+            <label for="foot-len">Total length</label>
+            <div class="control">
+              <input id="foot-len" type="number" inputmode="decimal" min="0" step="any" value="20">
+              <span class="control__suffix" data-i="ft" data-m="m">ft</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="foot-wid">Trench width</label>
+            <div class="control">
+              <input id="foot-wid" type="number" inputmode="decimal" min="0" step="any" value="16">
+              <span class="control__suffix" data-i="in" data-m="cm">in</span>
+            </div>
+          </div>
+          <div class="field field--wide">
+            <label for="foot-dep">Depth</label>
+            <div class="control">
+              <input id="foot-dep" type="number" inputmode="decimal" min="0" step="any" value="8">
+              <span class="control__suffix" data-i="in" data-m="cm">in</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- COLUMN -->
+        <div class="fields" id="grp-column" hidden>
+          <div class="field">
+            <label for="col-dia">Diameter</label>
+            <div class="control">
+              <input id="col-dia" type="number" inputmode="decimal" min="0" step="any" value="12">
+              <span class="control__suffix" data-i="in" data-m="cm">in</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="col-hgt">Height</label>
+            <div class="control">
+              <input id="col-hgt" type="number" inputmode="decimal" min="0" step="any" value="8">
+              <span class="control__suffix" data-i="ft" data-m="m">ft</span>
+            </div>
+          </div>
+        </div>
+
+        <fieldset class="field-group">
+          <legend>Waste allowance</legend>
+          <div class="control">
+            <input id="waste" type="number" inputmode="decimal" min="0" max="30" step="1" value="10" aria-label="Waste allowance, percent">
+            <span class="control__suffix">%</span>
+          </div>
+          <p class="hint">10% is a safe default. Use 5% for neatly formed slabs, 15% for uneven ground.</p>
+        </fieldset>
+
+        <fieldset class="field-group">
+          <legend id="price-label">Price per cu yd (optional)</legend>
+          <div class="control">
+            <input id="price" type="number" inputmode="decimal" min="0" step="any" value="150" placeholder="0" aria-label="Price per unit">
+            <select id="currency" class="control__select" aria-label="Currency">
+              <option value="USD">USD</option>
+              <option value="GBP">GBP</option>
+              <option value="EUR">EUR</option>
+            </select>
+          </div>
+          <p class="hint">Ready-mix is priced per cubic yard or per cubic metre delivered.</p>
+        </fieldset>
+
+      </form>
+
+      <!-- ============ RESULT ============ -->
+      <aside class="result" role="status" aria-live="polite" aria-atomic="true">
+        <p class="result__label">Concrete volume</p>
+        <p class="result__big">
+          <span id="out-main">1.36</span>
+          <span class="result__unit" id="out-main-unit">cu yd</span>
+        </p>
+
+        <dl class="result__rows">
+          <div><dt>Cubic feet</dt><dd id="out-cuft">36.7</dd></div>
+          <div><dt>Cubic metres</dt><dd id="out-m3">1.04</dd></div>
+          <div><dt id="lbl-bag1">80 lb bags</dt><dd id="out-bag1">62</dd></div>
+          <div><dt id="lbl-bag2">60 lb bags</dt><dd id="out-bag2">82</dd></div>
+          <div><dt>Estimated cost</dt><dd id="out-cost">$204</dd></div>
+        </dl>
+
+        <p class="result__note" id="result-note">
+          Base volume 1.23 cu yd, plus 10% waste = 1.36 cu yd to order. Bag counts are rounded up.
+        </p>
+
+        <div class="result__actions">
+          <button type="button" class="btn btn--ghost" id="copy-result">Copy result</button>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+
+  <!-- ============ CONTENT ============ -->
+  <div class="wrap content">
+
+    <section id="how-it-works">
+      <h2>How do I calculate concrete volume?</h2>
+      <p>
+        Multiply length by width by thickness, all in the same unit, then convert. In feet and
+        inches, divide the thickness by 12 first. In metres and centimetres, divide the
+        thickness by 100. Divide the cubic feet by 27 to get cubic yards.
+      </p>
+
+      <div class="formula" aria-label="Formulas used">
+        length (ft) × width (ft) × (thickness in ÷ 12) <span>= cubic feet</span><br>
+        cubic feet ÷ 27 <span>= cubic yards</span><br>
+        cubic feet ÷ 0.60 <span>= 80 lb bags, rounded up</span><br>
+        cubic feet ÷ 0.45 <span>= 60 lb bags, rounded up</span>
+      </div>
+
+      <p>
+        A round column uses a different formula: π × radius² × height. The calculator switches
+        to it when you pick the column shape.
+      </p>
+
+      <h3>Worked example</h3>
+      <p>
+        A 10 × 10 ft slab at 4 inches thick is 100 sq ft × 0.333 ft = 33.3 cubic feet.
+        That is 1.23 cubic yards. Divide 33.3 by 0.60 and you need 56 bags of 80 lb mix, or
+        75 bags of 60 lb. With 10% waste the order becomes 62 bags of 80 lb.
+      </p>
+    </section>
+
+    <section>
+      <h2>How many bags of concrete do I need?</h2>
+      <p>
+        Divide total cubic feet by the yield of one bag, then round up. An 80 lb bag yields
+        about 0.60 cubic feet, so a cubic yard (27 cubic feet) needs 45 bags. A 60 lb bag
+        yields about 0.45 cubic feet, so a cubic yard needs 60 bags.
+      </p>
+
+      <div class="table-wrap">
+        <table class="table--numeric">
+          <caption>Volume and 80 lb bag counts for common slab sizes, before waste</caption>
+          <thead>
+            <tr>
+              <th scope="col">Slab size</th>
+              <th scope="col">4 in: cu yd</th>
+              <th scope="col">4 in: 80 lb bags</th>
+              <th scope="col">6 in: cu yd</th>
+              <th scope="col">6 in: 80 lb bags</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>10 × 10 ft</td><td>1.23</td><td>56</td><td>1.85</td><td>84</td></tr>
+            <tr><td>10 × 20 ft</td><td>2.47</td><td>112</td><td>3.70</td><td>167</td></tr>
+            <tr><td>12 × 12 ft</td><td>1.78</td><td>80</td><td>2.67</td><td>120</td></tr>
+            <tr><td>20 × 20 ft</td><td>4.94</td><td>223</td><td>7.41</td><td>334</td></tr>
+            <tr><td>24 × 24 ft</td><td>7.11</td><td>320</td><td>10.67</td><td>480</td></tr>
+            <tr><td>30 × 40 ft</td><td>14.81</td><td>667</td><td>22.22</td><td>1000</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p style="margin-top:1rem">
+        Add 5% to 10% to every figure above. Bags are cheap next to a cold joint in the middle
+        of a pour, and running out means a second delivery or a visible seam.
+      </p>
+    </section>
+
+    <section>
+      <h2>How thick should a concrete slab be?</h2>
+      <ul>
+        <li><strong>4 inches:</strong> patios, walkways, shed floors, foot traffic only.</li>
+        <li><strong>5 inches:</strong> driveways for cars and light trucks, hot tub pads.</li>
+        <li><strong>6 inches:</strong> driveways for heavy vehicles, RV pads, garage floors.</li>
+        <li><strong>8 to 12 inches:</strong> footings and structural work, where trench width matters as much as depth.</li>
+      </ul>
+      <p style="margin-top:1rem">
+        Thickness drives the cost more than any other choice. Going from 4 to 6 inches on a
+        20 × 20 slab adds 2.47 cubic yards, which is about 111 extra bags of 80 lb mix.
+      </p>
+    </section>
+
+    <section>
+      <h2>How much does concrete cost?</h2>
+      <p>
+        Ready-mix in the United States is commonly quoted at $125 to $165 per cubic yard
+        delivered. Short-load fees, Saturday delivery and pump charges come on top. Bagged mix
+        costs more per cubic foot, but it avoids a minimum delivery charge, so it wins on pours
+        under about one cubic yard.
+      </p>
+      <p>
+        A 10 × 10 slab at 4 inches is 1.36 cubic yards with waste, which is roughly $170 to
+        $225 of ready-mix at those rates, plus fees. Enter your own price per cubic yard in the
+        calculator and the cost line updates as you type.
+      </p>
+    </section>
+
+    <section>
+      <h2>Metric and UK concrete sizes</h2>
+      <p>
+        Switch the unit control to metres and centimetres and the tool returns cubic metres,
+        plus 25 kg and 50 kg bag counts. One cubic metre of concrete needs about 85 bags of
+        25 kg mix or 43 bags of 50 kg mix.
+      </p>
+      <p>
+        A 3 m × 3 m slab at 100 mm is 0.9 cubic metres, which is 77 bags of 25 kg before waste.
+        In the UK, ready-mix is priced per cubic metre and small loads carry a part-load charge,
+        so compare that quote against the bag price before ordering.
+      </p>
+    </section>
+
+    <section id="faq">
+      <h2>Concrete calculator questions</h2>
+      <div class="faq">
+
+        <details>
+          <summary>How much concrete for a 30 × 40 slab at 4 inches thick?</summary>
+          <p>
+            A 30 × 40 ft slab at 4 inches is 1,200 sq ft × 0.333 ft = 400 cubic feet, which is
+            14.81 cubic yards. That takes 667 bags of 80 lb mix, or 16.3 cubic yards and 734
+            bags once you add 10% for waste.
+          </p>
+        </details>
+
+        <details>
+          <summary>How many 80 lb bags of concrete are in a cubic yard?</summary>
+          <p>
+            45 bags. One cubic yard is 27 cubic feet and an 80 lb bag yields about 0.60 cubic
+            feet, so 27 ÷ 0.60 = 45.
+          </p>
+        </details>
+
+        <details>
+          <summary>How many 60 lb bags of concrete are in a cubic yard?</summary>
+          <p>
+            60 bags. A 60 lb bag yields about 0.45 cubic feet, so 27 ÷ 0.45 = 60.
+          </p>
+        </details>
+
+        <details>
+          <summary>How many 20 kg bags of concrete make 1 m³?</summary>
+          <p>
+            About 106 bags. Concrete weighs roughly 2,130 kg per cubic metre, so a 20 kg bag
+            covers about 0.0094 m³. A 25 kg bag covers about 0.0117 m³, which is 85 bags per
+            cubic metre.
+          </p>
+        </details>
+
+        <details>
+          <summary>Does the calculator add a waste allowance?</summary>
+          <p>
+            Yes. It adds 10% by default and you can set it from 0% to 30%. Use 5% for neatly
+            formed slabs on flat ground and 10% to 15% for footings, uneven subgrade or a pour
+            you cannot inspect easily.
+          </p>
+        </details>
+
+        <details>
+          <summary>Can I use this for footings and round columns?</summary>
+          <p>
+            Yes. Pick footing for a trench pour with length, width and depth, or column for a
+            round pier using diameter and height. Both return cubic yards and bag counts.
+          </p>
+        </details>
+
+        <details>
+          <summary>Is bagged concrete cheaper than ready-mix?</summary>
+          <p>
+            Under about one cubic yard, usually yes. Above two cubic yards, ready-mix is
+            cheaper and far faster. Between one and two yards the answer depends on short-load
+            fees, so call a local plant before buying 60 bags.
+          </p>
+        </details>
+
+      </div>
+    </section>
+
+    <section>
+      <h2>Related calculators</h2>
+      <div class="related">
+        <a href="/concrete-calculator/10x10-slab/">
+          <strong>Bags for a 10 × 10 slab</strong>
+          <span>Table for 3, 4, 5, 6 and 8 inch slabs</span>
+        </a>
+        <a href="/methodology/">
+          <strong>How we calculate</strong>
+          <span>Bag yields, rounding rules and limits</span>
+        </a>
+        <a href="/">
+          <strong>All calculators</strong>
+          <span>Browse everything on PourCalc</span>
+        </a>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__in">
+    <span>PourCalc. Free construction calculators. Estimates only, confirm with your supplier.</span>
+    <nav class="footer__nav" aria-label="Footer">
+      <a href="/">All tools</a>
+      <a href="/concrete-calculator/10x10-slab/">10 × 10 slab</a>
+      <a href="/methodology/">Methodology</a>
+    </nav>
+    <span>Updated <time datetime="2026-12-07">7 December 2026</time></span>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://pourcalc.pages.dev/" },
+        { "@type": "ListItem", "position": 2, "name": "Concrete calculator", "item": "https://pourcalc.pages.dev/concrete-calculator/" }
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://pourcalc.pages.dev/concrete-calculator/#app",
+      "name": "Concrete Calculator",
+      "url": "https://pourcalc.pages.dev/concrete-calculator/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "description": "Calculate concrete volume in cubic yards or cubic metres and the number of 60 lb, 80 lb, 25 kg or 50 kg bags for a slab, footing or round column.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "featureList": [
+        "Cubic yards and cubic metres",
+        "60 lb and 80 lb bag counts",
+        "25 kg and 50 kg bag counts",
+        "Waste allowance from 0% to 30%",
+        "Cost estimate with USD, GBP or EUR"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much concrete for a 30 x 40 slab at 4 inches thick?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A 30 x 40 ft slab at 4 inches is 400 cubic feet, which is 14.81 cubic yards. That takes 667 bags of 80 lb mix, or 16.3 cubic yards and 734 bags with a 10% waste allowance."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many 80 lb bags of concrete are in a cubic yard?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "45 bags. One cubic yard is 27 cubic feet and an 80 lb bag yields about 0.60 cubic feet."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many 60 lb bags of concrete are in a cubic yard?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "60 bags. A 60 lb bag yields about 0.45 cubic feet, so 27 divided by 0.45 is 60."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many 20 kg bags of concrete make 1 cubic metre?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "About 106 bags. Concrete weighs roughly 2,130 kg per cubic metre, so a 20 kg bag covers about 0.0094 cubic metres."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the calculator add a waste allowance?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, 10% by default, adjustable from 0% to 30%. Use 5% for neatly formed slabs and 10% to 15% for footings or uneven ground."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can the calculator handle footings and round columns?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Footing mode uses trench length, width and depth. Column mode uses diameter and height with the formula pi times radius squared times height."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is bagged concrete cheaper than ready-mix?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Under about one cubic yard, usually yes. Above two cubic yards, ready-mix is cheaper and faster. Between those, short-load fees decide it."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+</body>
+</html>

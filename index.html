@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concrete Calculator and Construction Tools | PourCalc</title>
+<meta name="description" content="Free concrete calculator for slabs, footings and columns. Cubic yards, cubic metres, 60 lb, 80 lb, 25 kg and 50 kg bag counts, waste allowance and cost. No signup.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://pourcalc.pages.dev/">
+<meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PourCalc">
+<meta property="og:title" content="Concrete Calculator and Construction Tools">
+<meta property="og:description" content="Cubic yards, cubic metres and bag counts for concrete slabs, footings and columns, with a cost estimate. Metric and imperial.">
+<meta property="og:url" content="https://pourcalc.pages.dev/">
+<meta property="og:image" content="https://pourcalc.pages.dev/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PourCalc concrete calculator showing cubic yards and bag counts">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://pourcalc.pages.dev/assets/og.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/styles.css">
+<style>
+  .tool-grid{display:grid;gap:1rem;margin-top:2rem}
+  @media(min-width:640px){.tool-grid{grid-template-columns:1fr 1fr}}
+  @media(min-width:960px){.tool-grid{grid-template-columns:repeat(3,1fr)}}
+  .tool-card{display:flex;flex-direction:column;gap:.5rem;padding:1.5rem;
+    background:var(--surface);border:1px solid var(--rule);border-radius:var(--r-2);
+    color:var(--ink);text-decoration:none;transition:border-color 140ms ease-out,transform 140ms ease-out}
+  .tool-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .tool-card h2{font-size:1.125rem;font-weight:600}
+  .tool-card p{font-size:.875rem;color:var(--ink-2);max-width:none}
+  .tool-card .tag{font-family:var(--font-mono);font-size:.625rem;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--muted)}
+  .tool-card--soon{opacity:.62;pointer-events:none}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap masthead__in">
+    <a class="brand" href="/">
+      <span class="brand__mark">PC</span>
+      PourCalc
+    </a>
+    <nav class="masthead__nav" aria-label="Primary">
+      <a href="/">All tools</a>
+      <a href="/concrete-calculator/">Concrete</a>
+      <a href="/methodology/">Methodology</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section class="hero">
+      <p class="eyebrow">Construction calculators</p>
+      <h1>Free construction calculators</h1>
+      <p class="hero__sub">
+        Concrete is live now: volume, bag counts and cost as you type. Gravel, mulch,
+        roof pitch and paint calculators are in progress and follow the same pattern.
+        Metric and imperial, no signup, nothing uploaded.
+      </p>
+
+      <div class="key-answer">
+        <p>
+          <strong>Start with concrete.</strong> A 10 × 10 ft slab at 4 inches thick needs
+          1.23 cubic yards of concrete, which is 56 bags of 80 lb mix or 75 bags of 60 lb.
+          Add 10% for waste and order 62 bags of 80 lb.
+        </p>
+      </div>
+
+      <div class="cta-row">
+        <a class="btn btn--solid" href="/concrete-calculator/">Open the concrete calculator</a>
+        <a class="btn btn--line" href="/concrete-calculator/10x10-slab/">Bags for a 10 × 10 slab</a>
+      </div>
+    </section>
+
+    <section id="tools" class="content" style="border-top:0;padding-top:0">
+      <div class="tool-grid">
+
+        <a class="tool-card" href="/concrete-calculator/">
+          <span class="tag">Live</span>
+          <h2>Concrete calculator</h2>
+          <p>Cubic yards, cubic metres, bag counts and cost for slabs, footings and round columns.</p>
+        </a>
+
+        <a class="tool-card" href="/concrete-calculator/10x10-slab/">
+          <span class="tag">Live</span>
+          <h2>Bags for a 10 × 10 slab</h2>
+          <p>How many 60 lb or 80 lb bags a 10 × 10 ft slab needs at 3, 4, 5, 6 and 8 inches.</p>
+        </a>
+
+        <div class="tool-card tool-card--soon">
+          <span class="tag">Next</span>
+          <h2>Gravel calculator</h2>
+          <p>Driveways, drainage and decorative stone in tons and cubic yards.</p>
+        </div>
+
+        <div class="tool-card tool-card--soon">
+          <span class="tag">Next</span>
+          <h2>Mulch calculator</h2>
+          <p>Bags versus bulk, by bed shape and depth.</p>
+        </div>
+
+        <div class="tool-card tool-card--soon">
+          <span class="tag">Planned</span>
+          <h2>Roof pitch calculator</h2>
+          <p>Pitch to degrees, rafter length and roof area multiplier.</p>
+        </div>
+
+        <div class="tool-card tool-card--soon">
+          <span class="tag">Planned</span>
+          <h2>Paint calculator</h2>
+          <p>Gallons per room, with doors and windows deducted.</p>
+        </div>
+
+      </div>
+    </section>
+  </div>
+
+  <div class="wrap content">
+
+    <section>
+      <h2>Which calculator do you need?</h2>
+      <p>
+        Pick by what you already know. If you have the length, width and depth of a pour,
+        use the concrete calculator. If you have a bag count question for a fixed slab size,
+        open the slab page for that size.
+      </p>
+      <ul>
+        <li><strong>Pouring a slab, footing or column:</strong> concrete calculator, which returns cubic yards and bag counts.</li>
+        <li><strong>Buying bags for one slab size:</strong> the 10 × 10 page answers that directly, with a table for every common thickness.</li>
+        <li><strong>Covering ground with stone or mulch:</strong> gravel and mulch calculators are next in line.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>What every result includes</h2>
+      <ul>
+        <li>Volume in the unit you entered, plus the other system for a sanity check.</li>
+        <li>Material count rounded up, because you cannot buy part of a bag.</li>
+        <li>A cost line you can override with your own local price.</li>
+        <li>Waste allowance, adjustable from 0% to 30%.</li>
+      </ul>
+      <p>
+        Results are estimates for ordering materials, not structural advice. Local codes and
+        an engineer's specification come first on anything load bearing.
+      </p>
+    </section>
+
+    <section id="faq">
+      <h2>Common questions</h2>
+      <div class="faq">
+        <details>
+          <summary>Are these calculators free?</summary>
+          <p>
+            Yes. There is no account, no paywall and no upload. The maths runs in your browser,
+            so the page keeps working after the first load.
+          </p>
+        </details>
+        <details>
+          <summary>Do they work in metric?</summary>
+          <p>
+            Yes. Switch the unit control to metres and centimetres and the concrete calculator
+            returns cubic metres, plus 25 kg and 50 kg bag counts.
+          </p>
+        </details>
+        <details>
+          <summary>How accurate are the estimates?</summary>
+          <p>
+            Volume maths is exact. The uncertainty comes from the site: slab depth varies,
+            ground is uneven and bags yield slightly different volumes by brand. A 10% waste
+            allowance covers most of it.
+          </p>
+        </details>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__in">
+    <span>PourCalc. Free construction calculators. Estimates only, confirm with your supplier.</span>
+    <nav class="footer__nav" aria-label="Footer">
+      <a href="/">All tools</a>
+      <a href="/concrete-calculator/">Concrete calculator</a>
+      <a href="/methodology/">Methodology</a>
+    </nav>
+    <span>Updated <time datetime="2026-12-07">7 December 2026</time></span>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://pourcalc.pages.dev/#website",
+      "url": "https://pourcalc.pages.dev/",
+      "name": "PourCalc",
+      "description": "Free construction calculators. The concrete calculator is live, with gravel, mulch, roof pitch and paint in progress.",
+      "inLanguage": "en",
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://pourcalc.pages.dev/#org",
+        "name": "PourCalc",
+        "url": "https://pourcalc.pages.dev/"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "name": "Construction calculators",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Concrete calculator",
+          "url": "https://pourcalc.pages.dev/concrete-calculator/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "How many bags of concrete for a 10 x 10 slab",
+          "url": "https://pourcalc.pages.dev/concrete-calculator/10x10-slab/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Calculation methodology",
+          "url": "https://pourcalc.pages.dev/methodology/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+</body>
+</html>

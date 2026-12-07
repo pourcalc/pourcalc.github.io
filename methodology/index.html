@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How PourCalc Calculates Concrete and Material Quantities</title>
+<meta name="description" content="The formulas, bag yields and rounding rules behind every PourCalc calculator, plus the limits of a material estimate and how to check a result by hand.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://pourcalc.pages.dev/methodology/">
+<meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="PourCalc">
+<meta property="og:title" content="How PourCalc Calculates Concrete and Material Quantities">
+<meta property="og:description" content="Formulas, bag yields, rounding rules and the limits of a material estimate.">
+<meta property="og:url" content="https://pourcalc.pages.dev/methodology/">
+<meta property="og:image" content="https://pourcalc.pages.dev/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PourCalc concrete calculator showing cubic yards and bag counts">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://pourcalc.pages.dev/assets/og.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap masthead__in">
+    <a class="brand" href="/">
+      <span class="brand__mark">PC</span>
+      PourCalc
+    </a>
+    <nav class="masthead__nav" aria-label="Primary">
+      <a href="/">All tools</a>
+      <a href="/concrete-calculator/">Concrete</a>
+      <a href="/methodology/">Methodology</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a> / <span aria-current="page">Methodology</span>
+    </nav>
+
+    <section class="hero">
+      <p class="eyebrow">Methodology · Constants · Limits</p>
+      <h1>How we calculate</h1>
+      <p class="hero__sub">
+        Every PourCalc result comes from three things: a volume formula, a published bag yield,
+        and a rounding rule. This page lists all of them so you can check any number by hand.
+      </p>
+    </section>
+
+    <div class="content" style="padding-inline:0">
+
+      <section>
+        <h2>The constants we use</h2>
+        <p>
+          These are the only fixed numbers in the concrete calculator. Everything else comes
+          from what you type.
+        </p>
+
+        <div class="table-wrap">
+          <table class="table--constants">
+            <caption>Conversion and yield constants</caption>
+            <thead>
+              <tr>
+                <th scope="col">Constant</th>
+                <th scope="col">Value</th>
+                <th scope="col">Used for</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Cubic feet per cubic yard</td><td>27</td><td>Converting volume to cubic yards</td></tr>
+              <tr><td>Cubic metres per cubic foot</td><td>0.0283168</td><td>Imperial to metric conversion</td></tr>
+              <tr><td>Yield of an 80 lb bag</td><td>0.60 ft³</td><td>US bag counts</td></tr>
+              <tr><td>Yield of a 60 lb bag</td><td>0.45 ft³</td><td>US bag counts</td></tr>
+              <tr><td>Yield of a 25 kg bag</td><td>0.0117 m³</td><td>UK and metric bag counts</td></tr>
+              <tr><td>Yield of a 50 kg bag</td><td>0.0235 m³</td><td>Metric bag counts</td></tr>
+              <tr><td>Concrete density</td><td>about 2,130 kg/m³</td><td>Cross-checking metric bag yields</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p style="margin-top:1rem">
+          Bag yields come from manufacturer published figures for premixed concrete. A 25 kg
+          bag at 2,130 kg/m³ works out to 0.0117 m³, which matches the label yield closely
+          enough for ordering.
+        </p>
+      </section>
+
+      <section>
+        <h2>How volume is calculated</h2>
+        <p>
+          Rectangular pours use length × width × thickness. Round columns use
+          π × radius² × height. Thickness is divided by 12 for inches to feet, or by 100 for
+          centimetres to metres, before multiplying.
+        </p>
+
+        <div class="formula" aria-label="Volume formulas">
+          slab or footing: L × W × T <span>= volume</span><br>
+          round column: π × r² × h <span>= volume</span><br>
+          inches to feet: T ÷ 12<br>
+          centimetres to metres: T ÷ 100
+        </div>
+      </section>
+
+      <section>
+        <h2>Why bag counts always round up</h2>
+        <p>
+          Bags are indivisible and concrete does not wait. If a pour needs 55.6 bags, the answer
+          is 56, never 55. The calculator applies that rule after the waste allowance, so the
+          number on screen is the number to buy.
+        </p>
+        <p>
+          The waste allowance defaults to 10% and can be set from 0% to 30%. Use 5% for a neatly
+          formed slab on flat ground, 10% for normal work, and 15% for footings, uneven subgrade
+          or a pour you cannot watch closely.
+        </p>
+      </section>
+
+      <section>
+        <h2>What these calculators do not do</h2>
+        <ul>
+          <li><strong>Structural design:</strong> slab thickness, rebar size and spacing, and footing width are engineering decisions. A calculator cannot replace them.</li>
+          <li><strong>Local code:</strong> frost depth, seismic zones and permit requirements vary by city and country.</li>
+          <li><strong>Site conditions:</strong> soft ground, slope and drainage change the real quantity and the mix.</li>
+          <li><strong>Delivery costs:</strong> short-load fees, pump charges, taxes and minimum orders are not included in any estimate.</li>
+          <li><strong>Bag brand variance:</strong> yields differ by up to about 5% between manufacturers. Check the bag you plan to buy.</li>
+        </ul>
+        <p>
+          Treat every result as a materials estimate. Confirm the structural side with a
+          qualified local professional, and confirm the delivery side with your supplier.
+        </p>
+      </section>
+
+      <section>
+        <h2>How to check a result by hand</h2>
+        <p>
+          Take a 12 × 12 ft slab at 4 inches. The thickness is 4 ÷ 12 = 0.333 ft. Volume is
+          12 × 12 × 0.333 = 48 ft³. Divide by 27 for cubic yards: 1.78. Divide 48 by 0.60 for
+          80 lb bags: 80 bags exactly.
+        </p>
+        <p>
+          If your arithmetic disagrees with the calculator, check the unit of thickness first.
+          Mixing inches into a feet field is the most common mistake, and it turns a 1.2 cubic
+          yard slab into 14 cubic yards.
+        </p>
+      </section>
+
+      <section>
+        <h2>Corrections and updates</h2>
+        <p>
+          Formulas are reviewed when a calculator ships and whenever a bag yield changes. This
+          page was last reviewed on
+          <time datetime="2026-12-07">7 December 2026</time>.
+        </p>
+        <p>
+          The concrete calculator is the only tool live at the moment. Gravel, mulch, roof pitch
+          and paint calculators are in progress and will use the same approach: published
+          constants, explicit formulas, and rounding that favours buying slightly more than
+          running short.
+        </p>
+      </section>
+
+      <section>
+        <h2>Use the calculator</h2>
+        <div class="related">
+          <a href="/concrete-calculator/">
+            <strong>Concrete calculator</strong>
+            <span>Cubic yards, cubic metres, bags and cost</span>
+          </a>
+          <a href="/concrete-calculator/10x10-slab/">
+            <strong>10 × 10 slab bags</strong>
+            <span>Every thickness from 3 to 8 inches</span>
+          </a>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__in">
+    <span>PourCalc. Free construction calculators. Estimates only, confirm with your supplier.</span>
+    <nav class="footer__nav" aria-label="Footer">
+      <a href="/">All tools</a>
+      <a href="/concrete-calculator/">Concrete calculator</a>
+      <a href="/methodology/">Methodology</a>
+    </nav>
+    <span>Updated <time datetime="2026-12-07">7 December 2026</time></span>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://pourcalc.pages.dev/" },
+        { "@type": "ListItem", "position": 2, "name": "Methodology", "item": "https://pourcalc.pages.dev/methodology/" }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "url": "https://pourcalc.pages.dev/methodology/",
+      "name": "How PourCalc calculates concrete and material quantities",
+      "description": "Formulas, bag yields, rounding rules and the limits of a material estimate.",
+      "dateModified": "2026-12-07",
+      "inLanguage": "en",
+      "publisher": {
+        "@type": "Organization",
+        "name": "PourCalc",
+        "url": "https://pourcalc.pages.dev/"
+      }
+    }
+  ]
+}
+</script>
+
+</body>
+</html>
