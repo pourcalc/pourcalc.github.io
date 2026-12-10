@@ -8,6 +8,8 @@ PourCalc is a static site. Every calculation runs in the browser with no account
 
 - [Concrete calculator](https://pourcalc.github.io/concrete-calculator/): cubic yards, cubic metres, 60 lb, 80 lb, 25 kg and 50 kg bag counts, waste allowance from 0% to 30%, and cost in USD, GBP or EUR. Handles slabs, trench footings and round columns.
 - [Bags of concrete for a 10 x 10 slab](https://pourcalc.github.io/concrete-calculator/10x10-slab/): volume and bag counts for a 10 x 10 ft slab at 3, 4, 5, 6 and 8 inches thick, with a 10% waste allowance and cost comparison against ready-mix.
+- [Bags of concrete for a 12 x 12 slab](https://pourcalc.github.io/concrete-calculator/12x12-slab/): 1.78 cubic yards at 4 inches, which is 80 bags of 80 lb or 107 bags of 60 lb, with a thickness table and cost comparison.
+- [Bags of concrete per cubic yard](https://pourcalc.github.io/concrete-calculator/bags-per-yard/): 45 bags of 80 lb or 60 bags of 60 lb fill one yard, plus bags per cubic foot, per pallet and per slab size.
 
 ## Reference
 
@@ -20,7 +22,9 @@ PourCalc is a static site. Every calculation runs in the browser with no account
 - 60 lb bag yields about 0.45 cubic feet, so 60 bags per cubic yard.
 - 25 kg bag yields about 0.0117 cubic metres, so 85 bags per cubic metre.
 - 50 kg bag yields about 0.0235 cubic metres, so 43 bags per cubic metre.
+- 1 cubic yard = 45 bags of 80 lb, 60 bags of 60 lb, 72 bags of 50 lb, 90 bags of 40 lb, 40 bags of 90 lb.
 - 10 x 10 ft slab at 4 inches = 33.3 cubic feet = 1.23 cubic yards = 56 bags of 80 lb.
+- 12 x 12 ft slab at 4 inches = 48 cubic feet = 1.78 cubic yards = 80 bags of 80 lb.
 - With a 10% waste allowance that becomes 1.36 cubic yards and 62 bags of 80 lb.
 - Default waste allowance is 10%, adjustable from 0% to 30%.
 
