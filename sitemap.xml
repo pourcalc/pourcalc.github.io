@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://pourcalc.pages.dev/</loc>
+    <loc>https://pourcalc.github.io/</loc>
     <lastmod>2026-12-07</lastmod>
   </url>
   <url>
-    <loc>https://pourcalc.pages.dev/concrete-calculator/</loc>
+    <loc>https://pourcalc.github.io/concrete-calculator/</loc>
     <lastmod>2026-12-07</lastmod>
   </url>
   <url>
-    <loc>https://pourcalc.pages.dev/concrete-calculator/10x10-slab/</loc>
+    <loc>https://pourcalc.github.io/concrete-calculator/10x10-slab/</loc>
     <lastmod>2026-12-07</lastmod>
   </url>
   <url>
-    <loc>https://pourcalc.pages.dev/methodology/</loc>
+    <loc>https://pourcalc.github.io/methodology/</loc>
     <lastmod>2026-12-07</lastmod>
   </url>
 </urlset>

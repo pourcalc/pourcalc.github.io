@@ -6,12 +6,12 @@ PourCalc is a static site. Every calculation runs in the browser with no account
 
 ## Calculators
 
-- [Concrete calculator](https://pourcalc.pages.dev/concrete-calculator/): cubic yards, cubic metres, 60 lb, 80 lb, 25 kg and 50 kg bag counts, waste allowance from 0% to 30%, and cost in USD, GBP or EUR. Handles slabs, trench footings and round columns.
-- [Bags of concrete for a 10 x 10 slab](https://pourcalc.pages.dev/concrete-calculator/10x10-slab/): volume and bag counts for a 10 x 10 ft slab at 3, 4, 5, 6 and 8 inches thick, with a 10% waste allowance and cost comparison against ready-mix.
+- [Concrete calculator](https://pourcalc.github.io/concrete-calculator/): cubic yards, cubic metres, 60 lb, 80 lb, 25 kg and 50 kg bag counts, waste allowance from 0% to 30%, and cost in USD, GBP or EUR. Handles slabs, trench footings and round columns.
+- [Bags of concrete for a 10 x 10 slab](https://pourcalc.github.io/concrete-calculator/10x10-slab/): volume and bag counts for a 10 x 10 ft slab at 3, 4, 5, 6 and 8 inches thick, with a 10% waste allowance and cost comparison against ready-mix.
 
 ## Reference
 
-- [Calculation methodology](https://pourcalc.pages.dev/methodology/): every formula, constant, bag yield and rounding rule used, plus the limits of a material estimate.
+- [Calculation methodology](https://pourcalc.github.io/methodology/): every formula, constant, bag yield and rounding rule used, plus the limits of a material estimate.
 
 ## Key figures
 
