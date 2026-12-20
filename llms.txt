@@ -10,6 +10,9 @@ PourCalc is a static site. Every calculation runs in the browser with no account
 - [Bags of concrete for a 10 x 10 slab](https://pourcalc.github.io/concrete-calculator/10x10-slab/): volume and bag counts for a 10 x 10 ft slab at 3, 4, 5, 6 and 8 inches thick, with a 10% waste allowance and cost comparison against ready-mix.
 - [Bags of concrete for a 12 x 12 slab](https://pourcalc.github.io/concrete-calculator/12x12-slab/): 1.78 cubic yards at 4 inches, which is 80 bags of 80 lb or 107 bags of 60 lb, with a thickness table and cost comparison.
 - [Bags of concrete per cubic yard](https://pourcalc.github.io/concrete-calculator/bags-per-yard/): 45 bags of 80 lb or 60 bags of 60 lb fill one yard, plus bags per cubic foot, per pallet and per slab size.
+- [Bags of concrete for a 20 x 20 slab](https://pourcalc.github.io/concrete-calculator/20x20-slab/): 4.94 cubic yards at 4 inches, which is 223 bags of 80 lb or 297 bags of 60 lb, with a thickness table and ready-mix cost comparison.
+- [Bags of concrete for a 4 inch slab](https://pourcalc.github.io/concrete-calculator/4-inch-slab/): one 80 lb bag covers about 1.8 square feet, so a 4 inch slab needs 0.56 bags per square foot, or 56 bags for 100 square feet, with a table from 10 to 1,000 square feet.
+- [Bags of concrete per cubic metre](https://pourcalc.github.io/concrete-calculator/bags-per-m3/): about 85 bags of 25 kg, 43 bags of 50 kg or 106 bags of 20 kg per cubic metre, plus bags per square metre at 75 to 150 mm.
 
 ## Reference
 
@@ -25,13 +28,21 @@ PourCalc is a static site. Every calculation runs in the browser with no account
 - 1 cubic yard = 45 bags of 80 lb, 60 bags of 60 lb, 72 bags of 50 lb, 90 bags of 40 lb, 40 bags of 90 lb.
 - 10 x 10 ft slab at 4 inches = 33.3 cubic feet = 1.23 cubic yards = 56 bags of 80 lb.
 - 12 x 12 ft slab at 4 inches = 48 cubic feet = 1.78 cubic yards = 80 bags of 80 lb.
-- With a 10% waste allowance that becomes 1.36 cubic yards and 62 bags of 80 lb.
+- 20 x 20 ft slab at 4 inches = 133.3 cubic feet = 4.94 cubic yards = 223 bags of 80 lb.
+- 4 inch slab: one 80 lb bag covers 1.8 square feet, which is 0.56 bags per square foot.
+- With a 10% waste allowance a 10 x 10 slab becomes 1.36 cubic yards and 62 bags of 80 lb.
+- 25 kg bags per cubic metre: 85.2 bags, order 94 with 10% waste. 50 kg: 42.6 bags, order 47. 20 kg: 106.5 bags, order 118.
+- 100 mm slab, one square metre = 0.1 cubic metres = 9 bags of 25 kg, or 10 with waste.
 - Default waste allowance is 10%, adjustable from 0% to 30%.
 
 ## Answers to common questions
 
 - How many bags of concrete are in a cubic yard? 45 bags of 80 lb mix, or 60 bags of 60 lb mix.
 - How much concrete for a 10 x 10 slab? 1.23 cubic yards at 4 inches, or 2.04 cubic yards at 6 inches.
+- How much concrete for a 20 x 20 slab? 4.94 cubic yards at 4 inches, or 7.41 cubic yards at 6 inches.
+- How many bags for a 20 x 20 slab at 4 inches? 223 bags of 80 lb before waste, or 245 bags with 10% added.
+- How many square feet does a bag of concrete cover? At 4 inches thick, one 80 lb bag covers about 1.8 square feet.
+- How many 25 kg bags of concrete are in a cubic metre? About 85.2, so buy 94 with a 10% waste allowance.
 - How thick should a slab be? 4 inches for patios and walkways, 5 to 6 inches for driveways.
 - Is bagged concrete cheaper than ready-mix? Under about one cubic yard, usually yes. Above two cubic yards, ready-mix wins on price and speed.
 

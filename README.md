@@ -12,7 +12,10 @@ Free construction calculators. No signup, no upload, everything runs in the brow
 | `concrete-calculator/` | Concrete volume in cubic yards or cubic metres, 60 lb and 80 lb and 25 kg and 50 kg bag counts, waste allowance, cost |
 | `concrete-calculator/10x10-slab/` | Bags and volume for a 10 x 10 ft slab at 3, 4, 5, 6 and 8 inches |
 | `concrete-calculator/12x12-slab/` | Bags and volume for a 12 x 12 ft slab at 3, 4, 5, 6 and 8 inches |
+| `concrete-calculator/20x20-slab/` | Bags and volume for a 20 x 20 ft slab at 3, 4, 5, 6 and 8 inches |
+| `concrete-calculator/4-inch-slab/` | Bags per square foot and by area for a 4 inch slab, from 10 to 1,000 sq ft |
 | `concrete-calculator/bags-per-yard/` | Bags per cubic yard for 40, 50, 60, 80 and 90 lb mix |
+| `concrete-calculator/bags-per-m3/` | Bags per cubic metre for 20, 25 and 50 kg mix, plus 100 mm slabs |
 | `methodology/` | Every formula, constant, bag yield and rounding rule used |
 | `assets/` | Stylesheet, calculator engine, social image |
 | `llms.txt` | Plain text summary for AI crawlers |
