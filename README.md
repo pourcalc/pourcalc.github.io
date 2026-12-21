@@ -17,6 +17,10 @@ Free construction calculators. No signup, no upload, everything runs in the brow
 | `concrete-calculator/bags-per-yard/` | Bags per cubic yard for 40, 50, 60, 80 and 90 lb mix |
 | `concrete-calculator/bags-per-m3/` | Bags per cubic metre for 20, 25 and 50 kg mix, plus 100 mm slabs |
 | `methodology/` | Every formula, constant, bag yield and rounding rule used |
+| `about/` | Who runs PourCalc, how figures are checked and how the site is funded |
+| `contact/` | Corrections, questions and calculator requests by email |
+| `privacy/` | Data, cookies, hosting logs, web fonts and Google AdSense |
+| `terms/` | Terms of use, estimates-only limits and liability |
 | `assets/` | Stylesheet, calculator engine, social image |
 | `llms.txt` | Plain text summary for AI crawlers |
 

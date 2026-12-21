@@ -17,6 +17,10 @@ PourCalc is a static site. Every calculation runs in the browser with no account
 ## Reference
 
 - [Calculation methodology](https://pourcalc.github.io/methodology/): every formula, constant, bag yield and rounding rule used, plus the limits of a material estimate.
+- [About PourCalc](https://pourcalc.github.io/about/): who builds the site, how figures are checked and how it is funded.
+- [Contact PourCalc](https://pourcalc.github.io/contact/): email synorawebstudio@gmail.com for corrections, questions or calculator requests.
+- [Privacy policy](https://pourcalc.github.io/privacy/): data, cookies, GitHub Pages hosting, web fonts and Google AdSense.
+- [Terms of use](https://pourcalc.github.io/terms/): estimates only, no engineering advice, accuracy and liability limits.
 
 ## Key figures
 

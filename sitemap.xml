@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://pourcalc.github.io/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://pourcalc.github.io/concrete-calculator/</loc>
@@ -35,5 +35,21 @@
   <url>
     <loc>https://pourcalc.github.io/methodology/</loc>
     <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://pourcalc.github.io/about/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://pourcalc.github.io/contact/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://pourcalc.github.io/privacy/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://pourcalc.github.io/terms/</loc>
+    <lastmod>2026-12-21</lastmod>
   </url>
 </urlset>
