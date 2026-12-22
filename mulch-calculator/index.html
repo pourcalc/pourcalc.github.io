@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mulch Calculator: Cubic Yards, Bags and Cost</title>
+<meta name="description" content="How much mulch a bed needs in cubic yards, 2 cu ft bags and 3 cu ft bags. Rectangle or circle, depth from 1 to 6 inches, with bulk and bag cost.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://pourcalc.github.io/mulch-calculator/">
+<meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PourCalc">
+<meta property="og:title" content="Mulch Calculator: Cubic Yards, Bags and Cost">
+<meta property="og:description" content="A 20 x 10 ft bed at 3 inches deep needs 1.85 cubic yards of mulch, or 2.04 with waste. That is 28 bags of 2 cu ft.">
+<meta property="og:url" content="https://pourcalc.github.io/mulch-calculator/">
+<meta property="og:image" content="https://pourcalc.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PourCalc mulch calculator showing cubic yards and bags">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://pourcalc.github.io/assets/og.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+<script src="../assets/mulch.js" defer></script>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap masthead__in">
+    <a class="brand" href="../">
+      <span class="brand__mark">PC</span>
+      PourCalc
+    </a>
+    <nav class="masthead__nav" aria-label="Primary">
+      <a href="../">All tools</a>
+      <a href="../gravel-calculator/">Gravel</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="../">Home</a> / <span aria-current="page">Mulch calculator</span>
+    </nav>
+
+    <section class="hero" style="border-bottom:0;padding-bottom:0">
+      <p class="eyebrow">Mulch · Beds · Cubic yards · Bags</p>
+      <h1>Mulch calculator: cubic yards, bags and cost</h1>
+      <p class="hero__sub">
+        A 20 × 10 ft bed at 3 inches deep needs <strong>1.85 cubic yards</strong> of mulch, or
+        <strong>2.04 cubic yards</strong> with 10% for waste. That is <strong>28 bags of 2 cu ft</strong>,
+        or 19 bags of 3 cu ft. Enter your own bed size and depth.
+      </p>
+    </section>
+
+    <div class="calc-shell">
+
+      <!-- ============ FORM ============ -->
+      <form class="calc" id="mu-calc" novalidate>
+
+        <fieldset class="field-group">
+          <legend>Bed shape</legend>
+          <div class="seg seg--2">
+            <input type="radio" name="mu-shape" id="mu-sh-rect" value="rect" checked>
+            <label for="mu-sh-rect">Rectangle</label>
+
+            <input type="radio" name="mu-shape" id="mu-sh-circle" value="circle">
+            <label for="mu-sh-circle">Circle</label>
+          </div>
+        </fieldset>
+
+        <fieldset class="field-group">
+          <legend>Units</legend>
+          <div class="seg seg--2">
+            <input type="radio" name="mu-units" id="mu-unit-imperial" value="imperial" checked>
+            <label for="mu-unit-imperial">Feet &amp; inches</label>
+
+            <input type="radio" name="mu-units" id="mu-unit-metric" value="metric">
+            <label for="mu-unit-metric">Metres &amp; cm</label>
+          </div>
+        </fieldset>
+
+        <!-- RECTANGLE -->
+        <div class="fields" id="mu-grp-rect">
+          <div class="field">
+            <label for="mu-len">Length</label>
+            <div class="control">
+              <input id="mu-len" type="number" inputmode="decimal" min="0" step="any" value="20">
+              <span class="control__suffix" data-i="ft" data-m="m">ft</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="mu-wid">Width</label>
+            <div class="control">
+              <input id="mu-wid" type="number" inputmode="decimal" min="0" step="any" value="10">
+              <span class="control__suffix" data-i="ft" data-m="m">ft</span>
+            </div>
+          </div>
+          <div class="field field--wide">
+            <label for="mu-depth">Depth</label>
+            <div class="control">
+              <input id="mu-depth" type="number" inputmode="decimal" min="0" step="any" value="3">
+              <span class="control__suffix" data-i="in" data-m="cm">in</span>
+            </div>
+            <p class="hint">2 to 3 in for established beds, 3 to 4 in for weed control. Never more than 4 in.</p>
+          </div>
+          <div class="field field--wide">
+            <span class="group-label">Common beds</span>
+            <div class="presets">
+              <button type="button" class="preset" data-mu-preset="10,4,3">Front bed 10 × 4 ft, 3 in</button>
+              <button type="button" class="preset" data-mu-preset="20,10,3">Big bed 20 × 10 ft, 3 in</button>
+              <button type="button" class="preset" data-mu-preset="30,4,2">Border 30 × 4 ft, 2 in</button>
+              <button type="button" class="preset" data-mu-preset="50,8,3">Long border 50 × 8 ft, 3 in</button>
+              <button type="button" class="preset" data-mu-preset="100,6,4">Play area 100 × 6 ft, 4 in</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CIRCLE -->
+        <div class="fields" id="mu-grp-circle" hidden>
+          <div class="field">
+            <label for="mu-dia">Diameter</label>
+            <div class="control">
+              <input id="mu-dia" type="number" inputmode="decimal" min="0" step="any" value="10">
+              <span class="control__suffix" data-i="ft" data-m="m">ft</span>
+            </div>
+            <p class="hint">Measure across the widest point of the bed.</p>
+          </div>
+          <div class="field">
+            <label for="mu-depth-circ">Depth</label>
+            <div class="control">
+              <input id="mu-depth-circ" type="number" inputmode="decimal" min="0" step="any" value="3" aria-label="Depth for a circular bed">
+              <span class="control__suffix" data-i="in" data-m="cm">in</span>
+            </div>
+          </div>
+        </div>
+
+        <fieldset class="field-group">
+          <legend>Waste allowance</legend>
+          <div class="control">
+            <input id="mu-waste" type="number" inputmode="decimal" min="0" max="30" step="1" value="10" aria-label="Waste allowance, percent">
+            <span class="control__suffix">%</span>
+          </div>
+          <p class="hint">10% covers settling and uneven edges. Mulch settles about 20% in the first season.</p>
+        </fieldset>
+
+        <fieldset class="field-group">
+          <legend id="mu-price-label">Price per cubic yard (optional)</legend>
+          <div class="control">
+            <input id="mu-price" type="number" inputmode="decimal" min="0" step="any" value="35" placeholder="0" aria-label="Price per cubic yard">
+            <span class="control__suffix">USD</span>
+          </div>
+          <p class="hint">Bulk mulch is commonly $30 to $50 per yard. Bagged mulch is about $4 per 2 cu ft bag.</p>
+        </fieldset>
+
+      </form>
+
+      <!-- ============ RESULT ============ -->
+      <aside class="result" role="status" aria-live="polite" aria-atomic="true">
+        <p class="result__label">Mulch volume</p>
+        <p class="result__big">
+          <span id="mu-out-main">2.04</span>
+          <span class="result__unit" id="mu-out-main-unit">cu yd</span>
+        </p>
+
+        <dl class="result__rows">
+          <div><dt>Cubic feet</dt><dd id="mu-out-cuft">55.0</dd></div>
+          <div><dt>Cubic metres</dt><dd id="mu-out-m3">1.56</dd></div>
+          <div><dt>2 cu ft bags</dt><dd id="mu-out-bags2">28</dd></div>
+          <div><dt>3 cu ft bags</dt><dd id="mu-out-bags3">19</dd></div>
+          <div><dt>Bulk cost</dt><dd id="mu-out-bulk">$71</dd></div>
+          <div><dt>Bag cost at $4 each</dt><dd id="mu-out-bagcost">$112</dd></div>
+        </dl>
+
+        <p class="result__note" id="mu-note">
+          Base volume 1.85 cu yd, plus 10% waste = 1.56 m³. That is 28 bags of 2 cu ft or 19 bags of 3 cu ft.
+        </p>
+
+        <div class="result__actions">
+          <button type="button" class="btn btn--ghost" id="mu-copy">Copy result</button>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+
+  <!-- ============ CONTENT ============ -->
+  <div class="wrap content">
+
+    <div class="key-answer">
+      <p>
+        <strong>Short answer:</strong> one cubic yard of mulch covers
+        <strong>324 square feet at 1 inch</strong> deep, 162 sq ft at 2 inches and
+        <strong>108 sq ft at 3 inches</strong>. So a 20 × 10 ft bed at 3 inches needs
+        1.85 cubic yards, or 2.04 with waste, which is 28 bags of 2 cu ft.
+      </p>
+    </div>
+
+    <div class="cta-row">
+      <a class="btn btn--solid" href="../gravel-calculator/">Gravel calculator</a>
+      <a class="btn btn--line" href="../concrete-calculator/">Concrete calculator</a>
+    </div>
+
+    <section id="how-it-works">
+      <h2>How to calculate mulch volume</h2>
+      <p>
+        Mulch is a volume, so the maths is the same as gravel or concrete: area times depth.
+        The only trap is units. Convert the depth to feet before you multiply, or convert the
+        whole thing to inches and divide at the end.
+      </p>
+
+      <div class="formula" aria-label="Formulas used">
+        length (ft) × width (ft) × (depth in ÷ 12) <span>= cubic feet</span><br>
+        cubic feet ÷ 27 <span>= cubic yards</span><br>
+        cubic feet ÷ 2 <span>= 2 cu ft bags, rounded up</span><br>
+        cubic feet ÷ 3 <span>= 3 cu ft bags, rounded up</span>
+      </div>
+
+      <h3>Worked example</h3>
+      <p>
+        A 20 × 10 ft bed is 200 sq ft. At 3 inches deep that is 200 × 0.25 = 50 cubic feet.
+        Divide by 27 and you get 1.85 cubic yards. Add 10% for settling and you are ordering
+        2.04 cubic yards, or 28 bags of 2 cu ft.
+      </p>
+      <p>
+        For a circular bed, measure the diameter, halve it for the radius, then
+        π × radius² × depth. A 10 ft circle at 3 inches is about 0.73 cubic yards.
+      </p>
+    </section>
+
+    <section>
+      <h2>Coverage: how far one cubic yard goes</h2>
+      <div class="table-wrap">
+        <table class="table--numeric">
+          <caption>One cubic yard (27 ft³) of mulch at each depth.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Depth</th>
+              <th scope="col">Area covered</th>
+              <th scope="col">2 cu ft bags</th>
+              <th scope="col">3 cu ft bags</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1 in</td><td>324 sq ft</td><td>14</td><td>9</td></tr>
+            <tr><td>2 in</td><td>162 sq ft</td><td>14</td><td>9</td></tr>
+            <tr><td>3 in</td><td>108 sq ft</td><td>14</td><td>9</td></tr>
+            <tr><td>4 in</td><td>81 sq ft</td><td>14</td><td>9</td></tr>
+            <tr><td>6 in</td><td>54 sq ft</td><td>14</td><td>9</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:1rem">
+        One yard is always 27 cubic feet, so the bag count does not change with depth. What
+        changes is the area it covers. A 2 cu ft bag covers 8 sq ft at 3 inches; a 3 cu ft bag
+        covers 12 sq ft at the same depth.
+      </p>
+    </section>
+
+    <section>
+      <h2>How deep should mulch be?</h2>
+      <ul>
+        <li><strong>Established beds:</strong> 2 to 3 inches. Enough to refresh the colour and hold moisture.</li>
+        <li><strong>Weed suppression:</strong> 3 to 4 inches, over a layer of cardboard or landscape fabric if the weeds are perennial.</li>
+        <li><strong>Around trees and shrubs:</strong> 2 to 3 inches, kept 6 inches clear of the trunk. Never build a mulch volcano.</li>
+        <li><strong>New beds:</strong> 3 inches, then top up 1 inch a year. Mulch decomposes, so it always needs a refresh.</li>
+        <li><strong>Play areas:</strong> 9 to 12 inches of loose mulch or engineered wood fibre under play equipment, and a border to hold it in.</li>
+      </ul>
+      <p style="margin-top:1rem">
+        More than 4 inches is a mistake, not a shortcut. Thick mulch keeps water out of the
+        root zone, suffocates shallow roots and grows fungus. If you are topping up an old bed
+        that has a matted layer, rake it loose first or remove it.
+      </p>
+    </section>
+
+    <section>
+      <h2>Bulk or bags?</h2>
+      <div class="table-wrap">
+        <table class="table--numeric">
+          <caption>Cost comparison for one cubic yard of mulch.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Format</th>
+              <th scope="col">Amount</th>
+              <th scope="col">Typical cost</th>
+              <th scope="col">Best for</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Bulk, delivered</td><td>1 cu yd</td><td>$30 to $50, plus a delivery fee</td><td>Over about 3 cu yd</td></tr>
+            <tr><td>Bulk, picked up</td><td>1 cu yd</td><td>$25 to $40</td><td>You have a pickup or trailer</td></tr>
+            <tr><td>Bags, 2 cu ft</td><td>14 bags</td><td>$3 to $5 per bag, so $42 to $70</td><td>Small beds and touch-ups</td></tr>
+            <tr><td>Bags, 3 cu ft</td><td>9 bags</td><td>$5 to $7 per bag, so $45 to $63</td><td>Small beds, lighter haul</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:1rem">
+        Bags are closer to bulk on price than most people expect, and they avoid the delivery
+        fee entirely. Bulk wins once you pass three or four cubic yards, or when the supplier
+        is close enough that delivery is cheap. One cubic yard of mulch weighs about 800 lb,
+        so a pickup can carry a yard comfortably.
+      </p>
+    </section>
+
+    <section id="faq">
+      <h2>Mulch calculator questions</h2>
+      <div class="faq">
+        <details open>
+          <summary>How many cubic yards of mulch do I need?</summary>
+          <p>
+            Multiply the bed area in square feet by the depth in inches, divide by 12 for cubic
+            feet, then divide by 27 for cubic yards. A 20 × 10 ft bed at 3 inches is 50 cubic
+            feet, or 1.85 cubic yards. Add 10% for settling.
+          </p>
+        </details>
+        <details>
+          <summary>How many bags of mulch are in a cubic yard?</summary>
+          <p>
+            13.5 bags of 2 cu ft, so buy 14. If you use 3 cu ft bags it is exactly 9 bags.
+          </p>
+        </details>
+        <details>
+          <summary>How much does a yard of mulch cover?</summary>
+          <p>
+            324 square feet at 1 inch deep, 162 sq ft at 2 inches, 108 sq ft at 3 inches, and
+            81 sq ft at 4 inches.
+          </p>
+        </details>
+        <details>
+          <summary>How many bags of mulch for 100 square feet?</summary>
+          <p>
+            At 3 inches deep, 100 sq ft needs 25 cubic feet, which is 13 bags of 2 cu ft or
+            9 bags of 3 cu ft. With 10% waste, buy 14 of the 2 cu ft bags.
+          </p>
+        </details>
+        <details>
+          <summary>Is 2 inches of mulch enough?</summary>
+          <p>
+            For established beds, yes. Use 3 to 4 inches if you are trying to suppress weeds or
+            planting in a new bed that has no previous mulch layer.
+          </p>
+        </details>
+        <details>
+          <summary>How much does a cubic yard of mulch weigh?</summary>
+          <p>
+            About 800 lb for dry shredded hardwood, up to 1,000 lb when wet. Compost is heavier,
+            around 1,000 to 1,200 lb per yard.
+          </p>
+        </details>
+      </div>
+    </section>
+
+    <section>
+      <h2>Related</h2>
+      <div class="related">
+        <a href="../gravel-calculator/">
+          <strong>Gravel calculator</strong>
+          <span>Tons, cubic yards and bags for driveways and paths</span>
+        </a>
+        <a href="../concrete-calculator/">
+          <strong>Concrete calculator</strong>
+          <span>Slabs, footings and round columns, with cost</span>
+        </a>
+        <a href="../fence-post-concrete-calculator/">
+          <strong>Fence post concrete calculator</strong>
+          <span>Bags per post and total for 4 x 4 and 6 x 6 posts</span>
+        </a>
+        <a href="../methodology/">
+          <strong>How we calculate</strong>
+          <span>Formulas, densities and rounding rules</span>
+        </a>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__in">
+    <span>PourCalc. Free construction calculators. Estimates only, confirm with your supplier.</span>
+    <nav class="footer__nav" aria-label="Footer">
+      <a href="../">All tools</a>
+      <a href="../concrete-calculator/">Concrete calculator</a>
+      <a href="../methodology/">Methodology</a>
+      <a href="../about/">About</a>
+      <a href="../contact/">Contact</a>
+      <a href="../privacy/">Privacy</a>
+      <a href="../terms/">Terms</a>
+    </nav>
+    <span>Updated <time datetime="2026-12-22">22 December 2026</time></span>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://pourcalc.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "Mulch calculator", "item": "https://pourcalc.github.io/mulch-calculator/" }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://pourcalc.github.io/mulch-calculator/#page",
+      "url": "https://pourcalc.github.io/mulch-calculator/",
+      "name": "Mulch calculator: cubic yards, bags and cost",
+      "description": "Calculate mulch for a rectangular or circular bed in cubic yards, cubic metres, 2 cu ft bags and 3 cu ft bags, with bulk and bag cost.",
+      "dateModified": "2026-12-22",
+      "inLanguage": "en",
+      "publisher": {
+        "@type": "Organization",
+        "name": "PourCalc",
+        "url": "https://pourcalc.github.io/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How many cubic yards of mulch do I need?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Multiply the bed area in square feet by the depth in inches, divide by 12 for cubic feet, then by 27 for cubic yards. A 20 x 10 ft bed at 3 inches is 50 cubic feet, or 1.85 cubic yards. Add 10% for settling."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many bags of mulch are in a cubic yard?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "13.5 bags of 2 cu ft, so buy 14. With 3 cu ft bags it is exactly 9 bags."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does a yard of mulch cover?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "324 square feet at 1 inch deep, 162 sq ft at 2 inches, 108 sq ft at 3 inches, and 81 sq ft at 4 inches."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many bags of mulch for 100 square feet?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At 3 inches deep, 100 sq ft needs 25 cubic feet, which is 13 bags of 2 cu ft or 9 bags of 3 cu ft. With 10% waste, buy 14 of the 2 cu ft bags."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is 2 inches of mulch enough?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For established beds, yes. Use 3 to 4 inches to suppress weeds or when planting a new bed with no existing mulch layer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does a cubic yard of mulch weigh?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "About 800 lb for dry shredded hardwood, up to 1,000 lb wet. Compost is heavier at about 1,000 to 1,200 lb per yard."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+</body>
+</html>

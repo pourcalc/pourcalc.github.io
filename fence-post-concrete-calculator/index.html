@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fence Post Concrete Calculator: Bags per Post and Total</title>
+<meta name="description" content="Concrete for fence posts: bags per post and total, for 4x4, 5x5 and 6x6 posts in 8, 10 and 12 inch holes. Works in inches or millimetres.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://pourcalc.github.io/fence-post-concrete-calculator/">
+<meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PourCalc">
+<meta property="og:title" content="Fence Post Concrete Calculator: Bags per Post and Total">
+<meta property="og:description" content="A 4 x 4 post in a 10 inch hole 30 inches deep needs 2 bags of 80 lb concrete. Enter your post count and hole size for the total.">
+<meta property="og:url" content="https://pourcalc.github.io/fence-post-concrete-calculator/">
+<meta property="og:image" content="https://pourcalc.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PourCalc fence post concrete calculator showing bags per post">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://pourcalc.github.io/assets/og.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+<script src="../assets/fence-post.js" defer></script>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap masthead__in">
+    <a class="brand" href="../">
+      <span class="brand__mark">PC</span>
+      PourCalc
+    </a>
+    <nav class="masthead__nav" aria-label="Primary">
+      <a href="../">All tools</a>
+      <a href="../concrete-calculator/">Concrete</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="../">Home</a> / <span aria-current="page">Fence post concrete</span>
+    </nav>
+
+    <section class="hero" style="border-bottom:0;padding-bottom:0">
+      <p class="eyebrow">Fence posts · Bags per post · Total order</p>
+      <h1>Fence post concrete calculator</h1>
+      <p class="hero__sub">
+        A 4 x 4 post set in a 10 inch hole 30 inches deep takes
+        <strong>1.15 cubic feet</strong> of concrete, which is
+        <strong>2 bags of 80 lb</strong> mix. Enter your post count and hole size to get the
+        bags per post and the whole order.
+      </p>
+    </section>
+
+    <div class="calc-shell">
+
+      <!-- ============ FORM ============ -->
+      <form class="calc" id="fp-calc" novalidate>
+
+        <fieldset class="field-group">
+          <legend>Units</legend>
+          <div class="seg seg--2">
+            <input type="radio" name="fp-units" id="fp-unit-imperial" value="imperial" checked>
+            <label for="fp-unit-imperial">Inches</label>
+
+            <input type="radio" name="fp-units" id="fp-unit-metric" value="metric">
+            <label for="fp-unit-metric">Millimetres</label>
+          </div>
+        </fieldset>
+
+        <div class="fields">
+          <div class="field">
+            <label for="fp-posts">Number of posts</label>
+            <div class="control">
+              <input id="fp-posts" type="number" inputmode="numeric" min="1" step="1" value="10">
+              <span class="control__suffix">posts</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="fp-size">Post size</label>
+            <div class="control">
+              <select id="fp-size" class="control__select">
+                <option value="4x4" data-shape="square" data-in="3.5"
+                  data-i="4 x 4 in (3.5 in)" data-m="4 x 4 in (90 mm)">4 x 4 in (3.5 in)</option>
+                <option value="5x5" data-shape="square" data-in="4.5"
+                  data-i="5 x 5 in (4.5 in)" data-m="5 x 5 in (115 mm)">5 x 5 in (4.5 in)</option>
+                <option value="6x6" data-shape="square" data-in="5.5"
+                  data-i="6 x 6 in (5.5 in)" data-m="6 x 6 in (140 mm)">6 x 6 in (5.5 in)</option>
+                <option value="r4" data-shape="round" data-in="3.5"
+                  data-i="Round 4 in post" data-m="Round 90 mm post">Round 4 in post</option>
+                <option value="r6" data-shape="round" data-in="5.5"
+                  data-i="Round 6 in post" data-m="Round 140 mm post">Round 6 in post</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="fp-dia">Hole diameter</label>
+            <div class="control">
+              <input id="fp-dia" type="number" inputmode="decimal" min="1" step="any" value="10">
+              <span class="control__suffix" data-i="in" data-m="mm">in</span>
+            </div>
+            <p class="hint">Aim for about three times the post width. 8 in minimum.</p>
+          </div>
+
+          <div class="field">
+            <label for="fp-depth">Hole depth</label>
+            <div class="control">
+              <input id="fp-depth" type="number" inputmode="decimal" min="1" step="any" value="30">
+              <span class="control__suffix" data-i="in" data-m="mm">in</span>
+            </div>
+            <p class="hint">One third of the post length, and below the frost line.</p>
+          </div>
+
+          <div class="field field--wide">
+            <span class="group-label">Common setups</span>
+            <div class="presets">
+              <button type="button" class="preset" data-fp-preset="4x4,8,24">4 x 4, 8 in hole, 24 in deep</button>
+              <button type="button" class="preset" data-fp-preset="4x4,10,30">4 x 4, 10 in hole, 30 in deep</button>
+              <button type="button" class="preset" data-fp-preset="4x4,10,36">4 x 4, 10 in hole, 36 in deep</button>
+              <button type="button" class="preset" data-fp-preset="6x6,12,36">6 x 6, 12 in hole, 36 in deep</button>
+              <button type="button" class="preset" data-fp-preset="6x6,18,36">6 x 6, 18 in hole, 36 in deep</button>
+            </div>
+          </div>
+        </div>
+
+        <fieldset class="field-group">
+          <legend>Bag size</legend>
+          <div class="control">
+            <select id="fp-bag" class="control__select">
+              <option value="80lb" data-unit="i">80 lb concrete mix</option>
+              <option value="60lb" data-unit="i">60 lb concrete mix</option>
+              <option value="50lb" data-unit="i">50 lb fast-setting mix</option>
+              <option value="25kg" data-unit="m">25 kg concrete mix</option>
+              <option value="20kg" data-unit="m">20 kg concrete mix</option>
+            </select>
+          </div>
+          <p class="hint">Fast-setting mix is poured dry into the hole and watered, with no mixing tub.</p>
+        </fieldset>
+
+        <fieldset class="field-group">
+          <legend>Waste allowance</legend>
+          <div class="control">
+            <input id="fp-waste" type="number" inputmode="decimal" min="0" max="30" step="1" value="0" aria-label="Waste allowance, percent">
+            <span class="control__suffix">%</span>
+          </div>
+          <p class="hint">Post holes are dug, not formed, so 0% is realistic. Buy one spare bag per 10 posts.</p>
+        </fieldset>
+
+        <fieldset class="field-group">
+          <legend id="fp-price-label">Price per bag (optional)</legend>
+          <div class="control">
+            <input id="fp-price" type="number" inputmode="decimal" min="0" step="any" value="6" placeholder="0" aria-label="Price per bag">
+            <span class="control__suffix">USD</span>
+          </div>
+          <p class="hint">An 80 lb bag is commonly $5 to $7. Fast-setting 50 lb bags run $6 to $9.</p>
+        </fieldset>
+
+      </form>
+
+      <!-- ============ RESULT ============ -->
+      <aside class="result" role="status" aria-live="polite" aria-atomic="true">
+        <p class="result__label">Concrete per post</p>
+        <p class="result__big">
+          <span id="fp-out-perhole">1.15</span>
+          <span class="result__unit" id="fp-out-perhole-unit">ft³</span>
+        </p>
+
+        <dl class="result__rows">
+          <div><dt>Bags per post</dt><dd id="fp-out-bagperhole">2</dd></div>
+          <div><dt>Total concrete</dt><dd id="fp-out-totalvol">11.51 ft³</dd></div>
+          <div><dt>Total cubic feet</dt><dd id="fp-out-cuft">11.5</dd></div>
+          <div><dt id="fp-out-totalbaglabel">80 lb bags</dt><dd id="fp-out-totalbags">20</dd></div>
+          <div><dt>Estimated cost</dt><dd id="fp-out-cost">$120</dd></div>
+        </dl>
+
+        <p class="result__note" id="fp-note">
+          Hole volume minus the post below grade is 1.15 ft³ per post. With 0% waste and 10 posts, buy 20 80 lb bags.
+        </p>
+
+        <div class="result__actions">
+          <button type="button" class="btn btn--ghost" id="fp-copy">Copy result</button>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+
+  <!-- ============ CONTENT ============ -->
+  <div class="wrap content">
+
+    <div class="key-answer">
+      <p>
+        <strong>Short answer:</strong> plan on <strong>2 bags of 80 lb</strong> per post for a
+        4 x 4 post in a 10 inch hole 30 inches deep, or <strong>1 bag of 50 lb fast-setting</strong>
+        if the post sits on undisturbed soil and only the base is filled. A 6 x 6 post in a
+        12 inch hole 36 inches deep needs 3 bags of 80 lb.
+      </p>
+    </div>
+
+    <div class="cta-row">
+      <a class="btn btn--solid" href="../concrete-calculator/">Slab and footing calculator</a>
+      <a class="btn btn--line" href="../concrete-calculator/bags-per-yard/">Bags per cubic yard</a>
+    </div>
+
+    <section id="how-it-works">
+      <h2>How the post hole volume is calculated</h2>
+      <p>
+        The concrete only fills the space between the hole wall and the post. So the formula
+        is the volume of the hole minus the volume of the post below grade. Using the full
+        hole volume overstates the order by 20% to 30% for a normal post.
+      </p>
+
+      <div class="formula" aria-label="Formulas used">
+        hole volume <span>= π × (diameter ÷ 2)² × depth</span><br>
+        post volume <span>= post width × post depth × depth below grade</span><br>
+        concrete per post <span>= hole volume - post volume</span><br>
+        bags per post <span>= concrete per post ÷ bag yield, rounded up</span><br>
+        total bags <span>= bags per post × number of posts</span>
+      </div>
+
+      <h3>Worked example</h3>
+      <p>
+        A 4 x 4 post is actually 3.5 inches square. In a 10 inch hole 30 inches deep:
+      </p>
+      <div class="formula" aria-label="Worked example">
+        hole <span>= π × 5² × 30 = 2,356 in³</span><br>
+        post <span>= 3.5 × 3.5 × 30 = 368 in³</span><br>
+        concrete <span>= 2,356 - 368 = 1,988 in³ = 1.15 ft³</span><br>
+        1.15 ÷ 0.60 ft³ per 80 lb bag <span>= 1.92, so 2 bags</span>
+      </div>
+
+      <p>
+        For 10 posts that is 20 bags, or 1,200 lb of mix. At $6 a bag the concrete costs about
+        $120, which is the smallest line in most fence projects next to the posts themselves.
+      </p>
+    </section>
+
+    <section>
+      <h2>Bags per post, by hole size</h2>
+      <p>
+        Counts below are the concrete needed with no waste allowance, for a square 4 x 4 post
+        (3.5 inches actual). Bags are rounded up, because a part bag still has to be bought.
+      </p>
+
+      <div class="table-wrap">
+        <table class="table--numeric">
+          <caption>4 x 4 post. Concrete is the hole volume minus the post, no waste added.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Hole</th>
+              <th scope="col">Concrete</th>
+              <th scope="col">80 lb bags</th>
+              <th scope="col">60 lb bags</th>
+              <th scope="col">50 lb bags</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>8 in × 24 in</td><td>0.53 ft³</td><td>1</td><td>2</td><td>2</td></tr>
+            <tr><td>8 in × 30 in</td><td>0.66 ft³</td><td>2</td><td>2</td><td>2</td></tr>
+            <tr><td>8 in × 36 in</td><td>0.79 ft³</td><td>2</td><td>2</td><td>3</td></tr>
+            <tr><td>10 in × 24 in</td><td>0.92 ft³</td><td>2</td><td>3</td><td>3</td></tr>
+            <tr><td>10 in × 30 in</td><td>1.15 ft³</td><td>2</td><td>3</td><td>4</td></tr>
+            <tr><td>10 in × 36 in</td><td>1.38 ft³</td><td>3</td><td>4</td><td>4</td></tr>
+            <tr><td>12 in × 30 in</td><td>1.75 ft³</td><td>3</td><td>4</td><td>5</td></tr>
+            <tr><td>12 in × 36 in</td><td>2.10 ft³</td><td>4</td><td>5</td><td>6</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p style="margin-top:1rem">
+        A 5 x 5 post (4.5 inches actual) sits between these columns. Use the calculator above
+        with the 5 x 5 option rather than guessing.
+      </p>
+
+      <h3>6 x 6 posts</h3>
+      <p>
+        A 6 x 6 is 5.5 inches square, so it displaces much more concrete. These are the usual
+        hole sizes for a 6 ft privacy fence:
+      </p>
+
+      <div class="table-wrap">
+        <table class="table--numeric">
+          <caption>6 x 6 post, 5.5 inches actual, no waste added.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Hole</th>
+              <th scope="col">Concrete</th>
+              <th scope="col">80 lb bags</th>
+              <th scope="col">60 lb bags</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>12 in × 30 in</td><td>1.44 ft³</td><td>3</td><td>4</td></tr>
+            <tr><td>12 in × 36 in</td><td>1.73 ft³</td><td>3</td><td>4</td></tr>
+            <tr><td>18 in × 30 in</td><td>3.89 ft³</td><td>7</td><td>9</td></tr>
+            <tr><td>18 in × 36 in</td><td>4.67 ft³</td><td>8</td><td>11</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Metric: 25 kg bags per post</h2>
+      <p>
+        In millimetres the same calculation applies. A 90 mm post in a 250 mm hole is the
+        metric equivalent of a 4 x 4 in a 10 inch hole.
+      </p>
+
+      <div class="table-wrap">
+        <table class="table--numeric">
+          <caption>90 mm square post. 25 kg bag yields about 0.0117 m³.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Hole</th>
+              <th scope="col">Concrete</th>
+              <th scope="col">25 kg bags</th>
+              <th scope="col">20 kg bags</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>250 mm × 600 mm</td><td>0.025 m³</td><td>3</td><td>3</td></tr>
+            <tr><td>250 mm × 750 mm</td><td>0.031 m³</td><td>3</td><td>4</td></tr>
+            <tr><td>250 mm × 900 mm</td><td>0.037 m³</td><td>4</td><td>4</td></tr>
+            <tr><td>300 mm × 750 mm</td><td>0.047 m³</td><td>4</td><td>5</td></tr>
+            <tr><td>300 mm × 900 mm</td><td>0.056 m³</td><td>5</td><td>6</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>How wide and how deep should the hole be?</h2>
+      <p>
+        Two rules cover almost every fence:
+      </p>
+      <ul>
+        <li><strong>Width:</strong> about three times the post width, with a 2 inch minimum gap on every side. That gives 10 inches for a 4 x 4 and 12 inches for a 5 x 5 or 6 x 6. Below 8 inches you cannot pack concrete around the post properly.</li>
+        <li><strong>Depth:</strong> one third of the total post length buried. An 8 ft post for a 6 ft fence sits 2 ft in the ground. Never less than 24 inches, and always below the local frost line.</li>
+      </ul>
+      <p style="margin-top:1rem">
+        Frost line is the number that actually decides depth in cold states. It runs about
+        30 inches in the mid-Atlantic, 36 inches across the northern states and 48 inches or
+        more in parts of Minnesota, the Dakotas and Canada. Ask the local building department
+        for the figure where you are, because a post that heaves in February is a post you
+        rebuild in April.
+      </p>
+
+      <h3>Gravel at the bottom changes the order</h3>
+      <p>
+        Many installers put 4 to 6 inches of gravel in the bottom of the hole for drainage,
+        then concrete on top. That removes a slice of concrete, so a 10 in × 30 in hole with
+        6 inches of gravel becomes a 10 in × 24 in pour, which still lands on 2 bags of 80 lb
+        but with much less margin. The calculator above assumes the full depth is concrete, so
+        subtract the gravel depth from the hole depth before you enter it.
+      </p>
+    </section>
+
+    <section>
+      <h2>Fast-setting mix or regular concrete?</h2>
+      <div class="table-wrap">
+        <table class="table--numeric">
+          <caption>Both work. The choice is about time and water, not strength.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Mix</th>
+              <th scope="col">How it is used</th>
+              <th scope="col">Sets</th>
+              <th scope="col">Cost per post</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Fast-setting, 50 lb</td><td>Pour dry into the hole around the post, add water, no mixing</td><td>20 to 30 min</td><td>$6 to $9</td></tr>
+            <tr><td>Regular concrete, 80 lb</td><td>Mix in a tub or wheelbarrow, then pour and tamp</td><td>4 to 6 hours</td><td>$10 to $14</td></tr>
+            <tr><td>Regular concrete, 60 lb</td><td>Same as above, easier to carry</td><td>4 to 6 hours</td><td>$9 to $12</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:1rem">
+        Fast-setting mix is the usual choice for fence posts because there is no mixing and no
+        cleanup. It is sold as a post mix, not as a structural concrete, so keep it to post
+        holes and small pads rather than slabs or footings.
+      </p>
+      <p>
+        For a larger job, the per-post cost adds up. Twenty posts at 2 bags of 80 lb is
+        40 bags, roughly $240 to $280. Twenty posts with one 50 lb fast-setting bag each is
+        about $140 to $180, which is why the one-bag method is popular.
+      </p>
+    </section>
+
+    <section>
+      <h2>Setting the post properly</h2>
+      <ul>
+        <li><strong>Dig past the frost line.</strong> A wider hole is better than a shallow one. Bell out the bottom slightly so the concrete forms a collar that resists lifting.</li>
+        <li><strong>Keep the post off the bottom.</strong> 4 to 6 inches of gravel gives water somewhere to go and stops the end grain sitting in mud.</li>
+        <li><strong>Plumb it, then brace it.</strong> Two stakes and a level per post. Concrete does not hold a post straight on its own while it sets.</li>
+        <li><strong>Crown the concrete.</strong> Slope the top away from the post so water runs off rather than pooling at the base. This is the single biggest factor in how long the post lasts.</li>
+        <li><strong>Do not disturb it for 24 hours.</strong> Fast-setting mix is walk-away ready in about 4 hours, but full strength takes a day. Do not hang rails the same afternoon.</li>
+        <li><strong>Check the string line twice.</strong> Once the concrete sets, correcting a post means digging it out.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Do fence posts need concrete at all?</h2>
+      <p>
+        Not always. A post set in well-compacted gravel drains better and is easier to replace,
+        and in sandy or rocky soil it can outlast a concrete collar. Concrete wins where the
+        soil is soft, the fence is tall, wind load is high, or the post carries a gate.
+      </p>
+      <p>
+        The failure mode to design against is water, not weight. A concrete collar that traps
+        water against the post rots it faster than gravel would. Crown the concrete, keep the
+        post end above the bottom of the hole, and use a rot-resistant species or a metal
+        post base if the fence matters.
+      </p>
+    </section>
+
+    <section id="faq">
+      <h2>Fence post concrete questions</h2>
+      <div class="faq">
+        <details open>
+          <summary>How many bags of concrete do I need per fence post?</summary>
+          <p>
+            Two bags of 80 lb for a 4 x 4 post in a 10 inch hole 30 inches deep. One 50 lb bag
+            of fast-setting mix is enough when the post rests on undisturbed soil and only the
+            lower part of the hole is filled. A 6 x 6 post in a 12 inch hole 36 inches deep
+            needs 3 bags of 80 lb.
+          </p>
+        </details>
+        <details>
+          <summary>How many bags of concrete for 10 fence posts?</summary>
+          <p>
+            Twenty bags of 80 lb for 4 x 4 posts in 10 inch holes, or 30 bags if you use 60 lb
+            bags. Buy one extra bag as a spare, so 21 in practice.
+          </p>
+        </details>
+        <details>
+          <summary>How deep should a fence post hole be?</summary>
+          <p>
+            One third of the post length, and at least 24 inches. An 8 ft post for a 6 ft fence
+            goes 24 to 30 inches down. In cold climates the hole must reach below the frost
+            line, which is 36 to 48 inches across much of the northern United States.
+          </p>
+        </details>
+        <details>
+          <summary>How wide should a fence post hole be?</summary>
+          <p>
+            About three times the post width. 10 inches for a 4 x 4, 12 inches for a 5 x 5 or
+            6 x 6. Leave at least 2 inches of concrete on every side of the post.
+          </p>
+        </details>
+        <details>
+          <summary>Can I use fast-setting concrete for fence posts?</summary>
+          <p>
+            Yes, that is what it is sold for. Pour the dry mix into the hole around a braced
+            post, add water according to the bag, and leave it alone. It sets in 20 to 30
+            minutes and reaches working strength in about 4 hours.
+          </p>
+        </details>
+        <details>
+          <summary>How much does concrete for fence posts cost?</summary>
+          <p>
+            Roughly $5 to $7 per 80 lb bag, so $10 to $14 per post for the two-bag method. A
+            50 lb fast-setting bag is $6 to $9 and covers one post, which usually works out
+            cheaper for a long run of fence.
+          </p>
+        </details>
+        <details>
+          <summary>Should I put gravel in the bottom of the post hole?</summary>
+          <p>
+            Yes, 4 to 6 inches. It drains water away from the end grain and stops the post
+            sitting in wet soil. Subtract that depth from the hole depth when you size the
+            concrete order.
+          </p>
+        </details>
+      </div>
+    </section>
+
+    <section>
+      <h2>Related</h2>
+      <div class="related">
+        <a href="../concrete-calculator/">
+          <strong>Concrete calculator</strong>
+          <span>Slabs, footings and round columns, with cost</span>
+        </a>
+        <a href="../concrete-calculator/bags-per-yard/">
+          <strong>Bags of concrete per yard</strong>
+          <span>45 bags of 80 lb fill one cubic yard</span>
+        </a>
+        <a href="../concrete-calculator/4-inch-slab/">
+          <strong>Bags for a 4 inch slab</strong>
+          <span>One 80 lb bag covers 1.8 sq ft</span>
+        </a>
+        <a href="../concrete-calculator/bags-per-m3/">
+          <strong>Bags per cubic metre</strong>
+          <span>About 85 bags of 25 kg in one cubic metre</span>
+        </a>
+        <a href="../gravel-calculator/">
+          <strong>Gravel calculator</strong>
+          <span>Tons and cubic yards for driveways and drainage</span>
+        </a>
+        <a href="../methodology/">
+          <strong>How we calculate</strong>
+          <span>Formulas, bag yields and rounding rules</span>
+        </a>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__in">
+    <span>PourCalc. Free construction calculators. Estimates only, confirm with your supplier.</span>
+    <nav class="footer__nav" aria-label="Footer">
+      <a href="../">All tools</a>
+      <a href="../concrete-calculator/">Concrete calculator</a>
+      <a href="../methodology/">Methodology</a>
+      <a href="../about/">About</a>
+      <a href="../contact/">Contact</a>
+      <a href="../privacy/">Privacy</a>
+      <a href="../terms/">Terms</a>
+    </nav>
+    <span>Updated <time datetime="2026-12-22">22 December 2026</time></span>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://pourcalc.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "Fence post concrete calculator", "item": "https://pourcalc.github.io/fence-post-concrete-calculator/" }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://pourcalc.github.io/fence-post-concrete-calculator/#page",
+      "url": "https://pourcalc.github.io/fence-post-concrete-calculator/",
+      "name": "Fence post concrete calculator",
+      "description": "Bags of concrete per fence post and for the whole order, for 4 x 4, 5 x 5 and 6 x 6 posts in 8, 10 and 12 inch holes, in inches or millimetres.",
+      "dateModified": "2026-12-22",
+      "inLanguage": "en",
+      "publisher": {
+        "@type": "Organization",
+        "name": "PourCalc",
+        "url": "https://pourcalc.github.io/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How many bags of concrete do I need per fence post?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Two bags of 80 lb for a 4 x 4 post in a 10 inch hole 30 inches deep. One 50 lb bag of fast-setting mix is enough when the post rests on undisturbed soil. A 6 x 6 post in a 12 inch hole 36 inches deep needs 3 bags of 80 lb."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many bags of concrete for 10 fence posts?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Twenty bags of 80 lb for 4 x 4 posts in 10 inch holes, or 30 bags of 60 lb. Buy one spare bag, so 21 in practice."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How deep should a fence post hole be?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "One third of the post length, at least 24 inches, and below the local frost line. An 8 ft post for a 6 ft fence goes 24 to 30 inches down. Frost depth is 36 to 48 inches across much of the northern United States."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How wide should a fence post hole be?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "About three times the post width: 10 inches for a 4 x 4, 12 inches for a 5 x 5 or 6 x 6. Leave at least 2 inches of concrete on every side."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use fast-setting concrete for fence posts?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Pour the dry mix into the hole around a braced post, add water as the bag directs, and leave it. It sets in 20 to 30 minutes and reaches working strength in about 4 hours."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does concrete for fence posts cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "About $5 to $7 per 80 lb bag, so $10 to $14 per post with two bags. A 50 lb fast-setting bag is $6 to $9 and covers one post."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+</body>
+</html>

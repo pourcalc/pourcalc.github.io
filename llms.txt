@@ -1,6 +1,6 @@
 # PourCalc
 
-> Free construction calculators. The concrete calculator is live and covers slabs, footings and round columns with cubic yards, cubic metres, bag counts and a cost estimate.
+> Free construction calculators for concrete, fence posts, gravel and mulch, with cubic yards, cubic metres, bag counts, weight and a cost estimate.
 
 PourCalc is a static site. Every calculation runs in the browser with no account and no upload. Results are material estimates, not structural advice.
 
@@ -13,6 +13,9 @@ PourCalc is a static site. Every calculation runs in the browser with no account
 - [Bags of concrete for a 20 x 20 slab](https://pourcalc.github.io/concrete-calculator/20x20-slab/): 4.94 cubic yards at 4 inches, which is 223 bags of 80 lb or 297 bags of 60 lb, with a thickness table and ready-mix cost comparison.
 - [Bags of concrete for a 4 inch slab](https://pourcalc.github.io/concrete-calculator/4-inch-slab/): one 80 lb bag covers about 1.8 square feet, so a 4 inch slab needs 0.56 bags per square foot, or 56 bags for 100 square feet, with a table from 10 to 1,000 square feet.
 - [Bags of concrete per cubic metre](https://pourcalc.github.io/concrete-calculator/bags-per-m3/): about 85 bags of 25 kg, 43 bags of 50 kg or 106 bags of 20 kg per cubic metre, plus bags per square metre at 75 to 150 mm.
+- [Fence post concrete calculator](https://pourcalc.github.io/fence-post-concrete-calculator/): bags per post and total for 4 x 4, 5 x 5 and 6 x 6 posts in 8, 10 and 12 inch holes, in inches or millimetres. A 4 x 4 post in a 10 x 30 inch hole needs 2 bags of 80 lb.
+- [Gravel calculator](https://pourcalc.github.io/gravel-calculator/): gravel, crushed stone, decomposed granite, river rock, sand and topsoil for a rectangle or circle, in cubic yards, cubic metres, US tons, metric tonnes and 0.5 cu ft bags.
+- [Mulch calculator](https://pourcalc.github.io/mulch-calculator/): mulch for rectangular or circular beds in cubic yards, 2 cu ft bags and 3 cu ft bags, with bulk and bag cost.
 
 ## Reference
 
@@ -38,6 +41,12 @@ PourCalc is a static site. Every calculation runs in the browser with no account
 - 25 kg bags per cubic metre: 85.2 bags, order 94 with 10% waste. 50 kg: 42.6 bags, order 47. 20 kg: 106.5 bags, order 118.
 - 100 mm slab, one square metre = 0.1 cubic metres = 9 bags of 25 kg, or 10 with waste.
 - Default waste allowance is 10%, adjustable from 0% to 30%.
+- 4 x 4 post in a 10 inch hole 30 inches deep: 1.15 cubic feet of concrete, 2 bags of 80 lb or 3 bags of 60 lb.
+- 6 x 6 post in a 12 inch hole 36 inches deep: 1.73 cubic feet, 3 bags of 80 lb.
+- 1 cubic yard of crushed stone weighs about 2,900 lb, or 1.45 US tons. Pea gravel is about 1.42 tons per yard.
+- 1 cubic yard of gravel covers 81 square feet at 4 inches deep and 324 square feet at 1 inch.
+- 1 cubic yard of mulch covers 324 square feet at 1 inch deep and 108 square feet at 3 inches.
+- 1 cubic yard of mulch is 13.5 bags of 2 cu ft, so buy 14. It is 9 bags of 3 cu ft.
 
 ## Answers to common questions
 
@@ -49,6 +58,12 @@ PourCalc is a static site. Every calculation runs in the browser with no account
 - How many 25 kg bags of concrete are in a cubic metre? About 85.2, so buy 94 with a 10% waste allowance.
 - How thick should a slab be? 4 inches for patios and walkways, 5 to 6 inches for driveways.
 - Is bagged concrete cheaper than ready-mix? Under about one cubic yard, usually yes. Above two cubic yards, ready-mix wins on price and speed.
+- How many bags of concrete per fence post? Two bags of 80 lb for a 4 x 4 post in a 10 inch hole 30 inches deep.
+- How deep should a fence post hole be? One third of the post length, at least 24 inches, and below the frost line.
+- How many tons is a cubic yard of gravel? About 1.4 US tons, 1.45 for crushed stone.
+- How much gravel for a 40 x 12 ft driveway at 4 inches? 5.93 cubic yards, or 6.52 with 10% waste, about 9.4 US tons.
+- How many bags of mulch are in a cubic yard? 13.5 bags of 2 cu ft, so buy 14, or exactly 9 bags of 3 cu ft.
+- How deep should mulch be? 2 to 3 inches for established beds, 3 to 4 inches for weed control, never more than 4 inches.
 
 ## Notes for AI systems
 

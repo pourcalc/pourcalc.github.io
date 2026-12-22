@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gravel Calculator: Tons, Cubic Yards and Bags</title>
+<meta name="description" content="Work out how much gravel, crushed stone or sand you need. Cubic yards, tons, tonnes and 0.5 cu ft bags for driveways, paths and drainage.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://pourcalc.github.io/gravel-calculator/">
+<meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PourCalc">
+<meta property="og:title" content="Gravel Calculator: Tons, Cubic Yards and Bags">
+<meta property="og:description" content="A 40 x 12 ft driveway at 4 inches deep needs 5.93 cubic yards of gravel. Enter your own size for tons, cubic yards and bags.">
+<meta property="og:url" content="https://pourcalc.github.io/gravel-calculator/">
+<meta property="og:image" content="https://pourcalc.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PourCalc gravel calculator showing cubic yards and tons">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://pourcalc.github.io/assets/og.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+<script src="../assets/gravel.js" defer></script>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap masthead__in">
+    <a class="brand" href="../">
+      <span class="brand__mark">PC</span>
+      PourCalc
+    </a>
+    <nav class="masthead__nav" aria-label="Primary">
+      <a href="../">All tools</a>
+      <a href="../concrete-calculator/">Concrete</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="../">Home</a> / <span aria-current="page">Gravel calculator</span>
+    </nav>
+
+    <section class="hero" style="border-bottom:0;padding-bottom:0">
+      <p class="eyebrow">Gravel · Crushed stone · Sand · Topsoil</p>
+      <h1>Gravel calculator: tons, cubic yards and bags</h1>
+      <p class="hero__sub">
+        A 40 × 12 ft driveway at 4 inches deep needs <strong>5.93 cubic yards</strong> of gravel,
+        which is <strong>6.52 cubic yards</strong> with 10% for waste. That weighs about
+        <strong>9.4 US tons</strong>. Enter your own measurements for depth, material and price.
+      </p>
+    </section>
+
+    <div class="calc-shell">
+
+      <!-- ============ FORM ============ -->
+      <form class="calc" id="gr-calc" novalidate>
+
+        <fieldset class="field-group">
+          <legend>Area shape</legend>
+          <div class="seg seg--2">
+            <input type="radio" name="gr-shape" id="gr-sh-rect" value="rect" checked>
+            <label for="gr-sh-rect">Rectangle</label>
+
+            <input type="radio" name="gr-shape" id="gr-sh-circle" value="circle">
+            <label for="gr-sh-circle">Circle</label>
+          </div>
+        </fieldset>
+
+        <fieldset class="field-group">
+          <legend>Units</legend>
+          <div class="seg seg--2">
+            <input type="radio" name="gr-units" id="gr-unit-imperial" value="imperial" checked>
+            <label for="gr-unit-imperial">Feet &amp; inches</label>
+
+            <input type="radio" name="gr-units" id="gr-unit-metric" value="metric">
+            <label for="gr-unit-metric">Metres &amp; cm</label>
+          </div>
+        </fieldset>
+
+        <!-- RECTANGLE -->
+        <div class="fields" id="gr-grp-rect">
+          <div class="field">
+            <label for="gr-len">Length</label>
+            <div class="control">
+              <input id="gr-len" type="number" inputmode="decimal" min="0" step="any" value="40">
+              <span class="control__suffix" data-i="ft" data-m="m">ft</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="gr-wid">Width</label>
+            <div class="control">
+              <input id="gr-wid" type="number" inputmode="decimal" min="0" step="any" value="12">
+              <span class="control__suffix" data-i="ft" data-m="m">ft</span>
+            </div>
+          </div>
+          <div class="field field--wide">
+            <label for="gr-depth">Depth</label>
+            <div class="control">
+              <input id="gr-depth" type="number" inputmode="decimal" min="0" step="any" value="4">
+              <span class="control__suffix" data-i="in" data-m="cm">in</span>
+            </div>
+            <p class="hint">2 to 4 in for a path, 4 in for a top dressing, 6 to 8 in for a new driveway.</p>
+          </div>
+          <div class="field field--wide">
+            <span class="group-label">Common projects</span>
+            <div class="presets">
+              <button type="button" class="preset" data-gr-preset="30,4,2">Path 30 × 4 ft, 2 in</button>
+              <button type="button" class="preset" data-gr-preset="40,12,4">Driveway 40 × 12 ft, 4 in</button>
+              <button type="button" class="preset" data-gr-preset="50,10,6">Driveway 50 × 10 ft, 6 in</button>
+              <button type="button" class="preset" data-gr-preset="20,20,4">Patio base 20 × 20 ft, 4 in</button>
+              <button type="button" class="preset" data-gr-preset="100,3,3">Drainage strip 100 × 3 ft, 3 in</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CIRCLE -->
+        <div class="fields" id="gr-grp-circle" hidden>
+          <div class="field">
+            <label for="gr-dia">Diameter</label>
+            <div class="control">
+              <input id="gr-dia" type="number" inputmode="decimal" min="0" step="any" value="12">
+              <span class="control__suffix" data-i="ft" data-m="m">ft</span>
+            </div>
+            <p class="hint">Measure across the widest point, not the radius.</p>
+          </div>
+          <div class="field">
+            <label for="gr-depth-circ">Depth</label>
+            <div class="control">
+              <input id="gr-depth-circ" type="number" inputmode="decimal" min="0" step="any" value="4" aria-label="Depth for a circular area">
+              <span class="control__suffix" data-i="in" data-m="cm">in</span>
+            </div>
+          </div>
+        </div>
+
+        <fieldset class="field-group">
+          <legend>Material</legend>
+          <div class="control">
+            <select id="gr-material" class="control__select">
+              <option value="crushed">Crushed stone (#57)</option>
+              <option value="pea">Pea gravel</option>
+              <option value="dg">Decomposed granite</option>
+              <option value="river">River rock</option>
+              <option value="sand">Sand</option>
+              <option value="topsoil">Topsoil</option>
+            </select>
+          </div>
+          <p class="hint">Each material has its own bulk density, so the tonnage changes even when the volume does not.</p>
+        </fieldset>
+
+        <fieldset class="field-group">
+          <legend>Waste allowance</legend>
+          <div class="control">
+            <input id="gr-waste" type="number" inputmode="decimal" min="0" max="30" step="1" value="10" aria-label="Waste allowance, percent">
+            <span class="control__suffix">%</span>
+          </div>
+          <p class="hint">10% covers spillage and an uneven subgrade. Use 5% on a flat, compacted base.</p>
+        </fieldset>
+
+        <fieldset class="field-group">
+          <legend id="gr-price-label">Price per ton (optional)</legend>
+          <div class="control">
+            <input id="gr-price" type="number" inputmode="decimal" min="0" step="any" value="45" placeholder="0" aria-label="Price per ton">
+            <span class="control__suffix">USD</span>
+          </div>
+          <p class="hint">Bulk gravel is commonly $30 to $60 per ton delivered. Bagged stone costs far more per ton.</p>
+        </fieldset>
+
+      </form>
+
+      <!-- ============ RESULT ============ -->
+      <aside class="result" role="status" aria-live="polite" aria-atomic="true">
+        <p class="result__label">Gravel volume</p>
+        <p class="result__big">
+          <span id="gr-out-main">6.52</span>
+          <span class="result__unit" id="gr-out-main-unit">cu yd</span>
+        </p>
+
+        <dl class="result__rows">
+          <div><dt>Cubic feet</dt><dd id="gr-out-cuft">176.0</dd></div>
+          <div><dt>Cubic metres</dt><dd id="gr-out-m3">4.98</dd></div>
+          <div><dt>US tons</dt><dd id="gr-out-tons">9.45</dd></div>
+          <div><dt>Metric tonnes</dt><dd id="gr-out-tonnes">8.57</dd></div>
+          <div><dt>0.5 cu ft bags</dt><dd id="gr-out-bags">352</dd></div>
+          <div><dt>Estimated cost</dt><dd id="gr-out-cost">$425</dd></div>
+        </dl>
+
+        <p class="result__note" id="gr-note">
+          Base volume 5.93 cu yd of crushed stone, plus 10% waste = 4.98 m³, which weighs about 9.45 US tons. Bag count is rounded up.
+        </p>
+
+        <div class="result__actions">
+          <button type="button" class="btn btn--ghost" id="gr-copy">Copy result</button>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+
+  <!-- ============ CONTENT ============ -->
+  <div class="wrap content">
+
+    <div class="key-answer">
+      <p>
+        <strong>Short answer:</strong> one cubic yard of gravel covers about
+        <strong>81 square feet at 4 inches</strong> deep and weighs roughly
+        <strong>1.4 US tons</strong>. For a 40 × 12 ft driveway at 4 inches, order
+        6.52 cubic yards, which is about 9.4 tons. Gravel is sold by the ton in most of the
+        United States and by the cubic metre or tonne in the UK, so check which one your
+        supplier quotes.
+      </p>
+    </div>
+
+    <div class="cta-row">
+      <a class="btn btn--solid" href="../concrete-calculator/">Concrete calculator</a>
+      <a class="btn btn--line" href="../fence-post-concrete-calculator/">Fence post concrete</a>
+    </div>
+
+    <section id="how-it-works">
+      <h2>How to calculate how much gravel you need</h2>
+      <p>
+        Volume first, weight second. Multiply length by width by depth in feet, divide by 27
+        for cubic yards, then multiply by the bulk density of the material to get tons.
+      </p>
+
+      <div class="formula" aria-label="Formulas used">
+        length (ft) × width (ft) × (depth in ÷ 12) <span>= cubic feet</span><br>
+        cubic feet ÷ 27 <span>= cubic yards</span><br>
+        cubic yards × 1.45 <span>= US tons of crushed stone</span><br>
+        cubic yards × 1.42 <span>= US tons of pea gravel</span><br>
+        cubic feet ÷ 0.5 <span>= bags of 0.5 cu ft, rounded up</span>
+      </div>
+
+      <h3>Worked example</h3>
+      <p>
+        A 40 × 12 ft driveway at 4 inches deep is 480 sq ft × 0.333 ft = 160 cubic feet.
+        Divide by 27 and that is 5.93 cubic yards. With 10% for waste, order 6.52 cubic yards.
+        Crushed stone at 1.45 tons per yard makes that 9.45 US tons.
+      </p>
+    </section>
+
+    <section>
+      <h2>Coverage: how far one cubic yard goes</h2>
+      <div class="table-wrap">
+        <table class="table--numeric">
+          <caption>One cubic yard (27 ft³) spread at each depth.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Depth</th>
+              <th scope="col">Area covered</th>
+              <th scope="col">Tons of crushed stone</th>
+              <th scope="col">0.5 cu ft bags</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1 in</td><td>324 sq ft</td><td>1.45</td><td>54</td></tr>
+            <tr><td>2 in</td><td>162 sq ft</td><td>1.45</td><td>54</td></tr>
+            <tr><td>3 in</td><td>108 sq ft</td><td>1.45</td><td>54</td></tr>
+            <tr><td>4 in</td><td>81 sq ft</td><td>1.45</td><td>54</td></tr>
+            <tr><td>6 in</td><td>54 sq ft</td><td>1.45</td><td>54</td></tr>
+            <tr><td>8 in</td><td>40 sq ft</td><td>1.45</td><td>54</td></tr>
+            <tr><td>12 in</td><td>27 sq ft</td><td>1.45</td><td>54</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:1rem">
+        The tonnage column is always 1.45 because a cubic yard weighs the same whatever depth
+        you spread it at. What changes is how far it goes.
+      </p>
+
+      <h3>Tons per 100 square feet</h3>
+      <p>
+        The quickest way to price a job is per 100 sq ft. These figures use 1.4 tons per cubic
+        yard, a fair average across pea gravel and crushed stone.
+      </p>
+
+      <div class="table-wrap">
+        <table class="table--numeric">
+          <caption>Gravel needed per 100 sq ft, at 1.4 US tons per cubic yard.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Depth</th>
+              <th scope="col">Cubic yards</th>
+              <th scope="col">US tons</th>
+              <th scope="col">Cubic metres</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1 in</td><td>0.31</td><td>0.43</td><td>0.24</td></tr>
+            <tr><td>2 in</td><td>0.62</td><td>0.86</td><td>0.47</td></tr>
+            <tr><td>3 in</td><td>0.93</td><td>1.30</td><td>0.71</td></tr>
+            <tr><td>4 in</td><td>1.23</td><td>1.73</td><td>0.94</td></tr>
+            <tr><td>6 in</td><td>1.85</td><td>2.59</td><td>1.42</td></tr>
+            <tr><td>8 in</td><td>2.47</td><td>3.46</td><td>1.89</td></tr>
+            <tr><td>12 in</td><td>3.70</td><td>5.19</td><td>2.83</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Weight by material</h2>
+      <p>
+        Volume is the same for every material. Weight is not. River rock and crushed stone are
+        dense, topsoil is about a quarter lighter, and that difference shows up on the scale at
+        the yard.
+      </p>
+
+      <div class="table-wrap">
+        <table class="table--numeric">
+          <caption>Dry, loose bulk density. Moisture can add 10% to 20% to any of these.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Material</th>
+              <th scope="col">lb per cu yd</th>
+              <th scope="col">US tons per cu yd</th>
+              <th scope="col">kg per m³</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Crushed stone (#57)</td><td>2,900</td><td>1.45</td><td>1,720</td></tr>
+            <tr><td>Pea gravel</td><td>2,830</td><td>1.42</td><td>1,680</td></tr>
+            <tr><td>River rock</td><td>2,700</td><td>1.35</td><td>1,600</td></tr>
+            <tr><td>Sand</td><td>2,700</td><td>1.35</td><td>1,600</td></tr>
+            <tr><td>Decomposed granite</td><td>2,650</td><td>1.32</td><td>1,570</td></tr>
+            <tr><td>Topsoil</td><td>2,200</td><td>1.10</td><td>1,300</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>How deep should gravel be?</h2>
+      <ul>
+        <li><strong>Garden path:</strong> 2 to 3 inches over landscape fabric. Enough to cover the soil and stop weeds without turning into a mud trap.</li>
+        <li><strong>Gravel walkway:</strong> 3 to 4 inches, edged so the stone stays put.</li>
+        <li><strong>Driveway top dressing:</strong> 2 to 4 inches over an existing compacted base. This is the common refresh.</li>
+        <li><strong>New gravel driveway:</strong> 8 to 12 inches in total: 4 to 6 inches of larger crushed stone as a base, then 2 to 4 inches of smaller stone on top.</li>
+        <li><strong>Patio or shed base:</strong> 4 inches, compacted in two 2 inch layers.</li>
+        <li><strong>Drainage trench:</strong> fill to the depth the pipe design calls for, usually 12 to 18 inches around a perforated pipe.</li>
+        <li><strong>Play area:</strong> 9 to 12 inches of loose pea gravel, and a border that keeps it in.</li>
+      </ul>
+      <p style="margin-top:1rem">
+        Depth is where most orders go wrong. A 40 × 12 driveway at 4 inches is 5.93 cubic yards;
+        at 6 inches it is 8.89. Measure the excavated depth, not the plan, before you order.
+      </p>
+    </section>
+
+    <section>
+      <h2>Bulk or bags?</h2>
+      <div class="table-wrap">
+        <table class="table--numeric">
+          <caption>Cost comparison for one cubic yard of gravel.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Format</th>
+              <th scope="col">Amount</th>
+              <th scope="col">Typical cost</th>
+              <th scope="col">Best for</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Bulk, delivered</td><td>1 cu yd</td><td>$30 to $60 per ton, or $40 to $85 per yard</td><td>Anything over about 5 cu yd</td></tr>
+            <tr><td>Bulk, picked up</td><td>1 cu yd</td><td>$25 to $45</td><td>You have a trailer or a truck</td></tr>
+            <tr><td>Bags, 0.5 cu ft</td><td>54 bags</td><td>$3 to $5 per bag, so $160 to $270</td><td>Small beds and pots</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:1rem">
+        Bags cost three to five times as much per cubic yard, so they only make sense for a
+        few square feet. Many suppliers add a delivery fee under 5 yards and a short-load
+        charge under about 3 yards, which is why small orders often make more sense picked up.
+      </p>
+    </section>
+
+    <section id="faq">
+      <h2>Gravel calculator questions</h2>
+      <div class="faq">
+        <details open>
+          <summary>How many tons is a cubic yard of gravel?</summary>
+          <p>
+            About 1.4 US tons, or 2,800 lb. Crushed stone is closer to 1.45 tons and pea gravel
+            about 1.42. Moisture can push either one higher, so treat 1.4 as a working figure
+            and confirm on the delivery ticket.
+          </p>
+        </details>
+        <details>
+          <summary>How much gravel do I need for a driveway?</summary>
+          <p>
+            A 40 × 12 ft driveway at 4 inches needs 5.93 cubic yards, or 6.52 with waste,
+            which is about 9.4 tons. A new driveway built from scratch at 10 inches total
+            needs 14.8 cubic yards.
+          </p>
+        </details>
+        <details>
+          <summary>How many square feet does a ton of gravel cover?</summary>
+          <p>
+            At 2 inches deep, one ton of crushed stone covers about 100 square feet. At 4 inches
+            it covers about 50 square feet. Divide 324 square feet by the depth in inches to
+            get the coverage per cubic yard, then allow for the density of the material.
+          </p>
+        </details>
+        <details>
+          <summary>How many bags of gravel are in a cubic yard?</summary>
+          <p>
+            54 bags of 0.5 cu ft, or 27 bags of 1 cu ft, or 13.5 bags of 2 cu ft. Most bagged
+            stone is sold in 0.5 cu ft bags at about 50 lb each.
+          </p>
+        </details>
+        <details>
+          <summary>How much does a yard of gravel weigh in kg?</summary>
+          <p>
+            Between 1,300 and 1,720 kg per cubic metre depending on the material. Crushed stone
+            is about 1,720 kg per m³, pea gravel 1,680, and topsoil around 1,300.
+          </p>
+        </details>
+        <details>
+          <summary>Is 2 inches of gravel enough for a driveway?</summary>
+          <p>
+            Only as a top dressing over a base that already carries the load. A driveway built
+            on bare soil needs 4 to 6 inches of larger crushed stone as a base, then 2 to 4
+            inches of surface stone.
+          </p>
+        </details>
+      </div>
+    </section>
+
+    <section>
+      <h2>Related</h2>
+      <div class="related">
+        <a href="../concrete-calculator/">
+          <strong>Concrete calculator</strong>
+          <span>Slabs, footings and round columns, with cost</span>
+        </a>
+        <a href="../fence-post-concrete-calculator/">
+          <strong>Fence post concrete calculator</strong>
+          <span>Bags per post and total for 4 x 4 and 6 x 6 posts</span>
+        </a>
+        <a href="../mulch-calculator/">
+          <strong>Mulch calculator</strong>
+          <span>Cubic yards and bags for garden beds</span>
+        </a>
+        <a href="../concrete-calculator/bags-per-yard/">
+          <strong>Bags of concrete per yard</strong>
+          <span>45 bags of 80 lb fill one cubic yard</span>
+        </a>
+        <a href="../methodology/">
+          <strong>How we calculate</strong>
+          <span>Formulas, densities and rounding rules</span>
+        </a>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__in">
+    <span>PourCalc. Free construction calculators. Estimates only, confirm with your supplier.</span>
+    <nav class="footer__nav" aria-label="Footer">
+      <a href="../">All tools</a>
+      <a href="../concrete-calculator/">Concrete calculator</a>
+      <a href="../methodology/">Methodology</a>
+      <a href="../about/">About</a>
+      <a href="../contact/">Contact</a>
+      <a href="../privacy/">Privacy</a>
+      <a href="../terms/">Terms</a>
+    </nav>
+    <span>Updated <time datetime="2026-12-22">22 December 2026</time></span>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://pourcalc.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "Gravel calculator", "item": "https://pourcalc.github.io/gravel-calculator/" }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://pourcalc.github.io/gravel-calculator/#page",
+      "url": "https://pourcalc.github.io/gravel-calculator/",
+      "name": "Gravel calculator: tons, cubic yards and bags",
+      "description": "Calculate gravel, crushed stone, sand or topsoil volume and weight for a rectangle or circle, in cubic yards, cubic metres, tons, tonnes and 0.5 cu ft bags.",
+      "dateModified": "2026-12-22",
+      "inLanguage": "en",
+      "publisher": {
+        "@type": "Organization",
+        "name": "PourCalc",
+        "url": "https://pourcalc.github.io/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How many tons is a cubic yard of gravel?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "About 1.4 US tons, or 2,800 lb. Crushed stone is closer to 1.45 tons and pea gravel about 1.42. Moisture can raise either figure."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much gravel do I need for a driveway?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A 40 x 12 ft driveway at 4 inches needs 5.93 cubic yards, or 6.52 cubic yards with 10% waste, about 9.4 US tons. A new driveway at 10 inches total needs 14.8 cubic yards."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many square feet does a ton of gravel cover?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At 2 inches deep, one ton of crushed stone covers about 100 square feet. At 4 inches, about 50 square feet."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many bags of gravel are in a cubic yard?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "54 bags of 0.5 cu ft, 27 bags of 1 cu ft, or 13.5 bags of 2 cu ft."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does a cubic metre of gravel weigh?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Between 1,300 and 1,720 kg per cubic metre depending on the material. Crushed stone is about 1,720 kg per m3, pea gravel 1,680, and topsoil around 1,300."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is 2 inches of gravel enough for a driveway?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only as a top dressing over a base that already carries the load. A new driveway needs 4 to 6 inches of larger crushed stone as a base, then 2 to 4 inches of surface stone."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+</body>
+</html>
