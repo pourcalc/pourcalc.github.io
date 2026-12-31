@@ -9,56 +9,76 @@ PourCalc is a static site. Every calculation runs in the browser with no account
 - [Concrete calculator](https://pourcalc.github.io/concrete-calculator/): cubic yards, cubic metres, 60 lb, 80 lb, 25 kg and 50 kg bag counts, waste allowance from 0% to 30%, and cost in USD, GBP or EUR. Handles slabs, trench footings and round columns.
 - [Bags of concrete for a 10 x 10 slab](https://pourcalc.github.io/concrete-calculator/10x10-slab/): volume and bag counts for a 10 x 10 ft slab at 3, 4, 5, 6 and 8 inches thick, with a 10% waste allowance and cost comparison against ready-mix.
 - [Bags of concrete for a 12 x 12 slab](https://pourcalc.github.io/concrete-calculator/12x12-slab/): 1.78 cubic yards at 4 inches, which is 80 bags of 80 lb or 107 bags of 60 lb, with a thickness table and cost comparison.
-- [Bags of concrete per cubic yard](https://pourcalc.github.io/concrete-calculator/bags-per-yard/): 45 bags of 80 lb or 60 bags of 60 lb fill one yard, plus bags per cubic foot, per pallet and per slab size.
-- [Bags of concrete for a 20 x 20 slab](https://pourcalc.github.io/concrete-calculator/20x20-slab/): 4.94 cubic yards at 4 inches, which is 223 bags of 80 lb or 297 bags of 60 lb, with a thickness table and ready-mix cost comparison.
+- [Bags of concrete per cubic yard](https://pourcalc.github.io/concrete-calculator/bags-per-yard/): 45 bags of 80 lb, 60 bags of 60 lb or 72 bags of 50 lb fill one yard, plus cubic yard weight, bags per cubic foot, per pallet and per slab size.
+- [Bags of concrete for a 20 x 20 slab](https://pourcalc.github.io/concrete-calculator/20x20-slab/): 4.94 cubic yards at 4 inches, which is 223 bags of 80 lb or 297 bags of 60 lb, with a thickness table, slab weight and ready-mix cost comparison.
 - [Bags of concrete for a 4 inch slab](https://pourcalc.github.io/concrete-calculator/4-inch-slab/): one 80 lb bag covers about 1.8 square feet, so a 4 inch slab needs 0.56 bags per square foot, or 56 bags for 100 square feet, with a table from 10 to 1,000 square feet.
-- [Bags of concrete per cubic metre](https://pourcalc.github.io/concrete-calculator/bags-per-m3/): about 85 bags of 25 kg, 43 bags of 50 kg or 106 bags of 20 kg per cubic metre, plus bags per square metre at 75 to 150 mm.
+- [Bags of concrete per cubic metre](https://pourcalc.github.io/concrete-calculator/bags-per-m3/): about 85 bags of 25 kg, 43 bags of 50 kg or 106 bags of 20 kg per cubic metre, plus bags per square metre at 75 to 150 mm, cement bags by mix ratio, bag weights and wheelbarrow loads.
 - [Fence post concrete calculator](https://pourcalc.github.io/fence-post-concrete-calculator/): bags per post and total for 4 x 4, 5 x 5 and 6 x 6 posts in 8, 10 and 12 inch holes, in inches or millimetres. A 4 x 4 post in a 10 x 30 inch hole needs 2 bags of 80 lb.
 - [Gravel calculator](https://pourcalc.github.io/gravel-calculator/): gravel, crushed stone, decomposed granite, river rock, sand and topsoil for a rectangle or circle, in cubic yards, cubic metres, US tons, metric tonnes and 0.5 cu ft bags.
 - [Mulch calculator](https://pourcalc.github.io/mulch-calculator/): mulch for rectangular or circular beds in cubic yards, 2 cu ft bags and 3 cu ft bags, with bulk and bag cost.
 
 ## Reference
 
-- [Calculation methodology](https://pourcalc.github.io/methodology/): every formula, constant, bag yield and rounding rule used, plus the limits of a material estimate.
+- [Calculation methodology](https://pourcalc.github.io/methodology/): every formula, constant, bag yield, bulk density and rounding rule used across the concrete, fence post, gravel and mulch calculators, plus the limits of a material estimate.
 - [About PourCalc](https://pourcalc.github.io/about/): who builds the site, how figures are checked and how it is funded.
 - [Contact PourCalc](https://pourcalc.github.io/contact/): email synorawebstudio@gmail.com for corrections, questions or calculator requests.
-- [Privacy policy](https://pourcalc.github.io/privacy/): data, cookies, GitHub Pages hosting, web fonts and Google AdSense.
+- [Privacy policy](https://pourcalc.github.io/privacy/): data, cookies, GitHub Pages hosting, web fonts and what changes if Google AdSense is enabled later.
 - [Terms of use](https://pourcalc.github.io/terms/): estimates only, no engineering advice, accuracy and liability limits.
 
 ## Key figures
 
 - 1 cubic yard = 27 cubic feet.
+- 1 cubic metre = 35.31 cubic feet = 1.308 cubic yards.
 - 80 lb bag of concrete mix yields about 0.60 cubic feet, so 45 bags per cubic yard.
 - 60 lb bag yields about 0.45 cubic feet, so 60 bags per cubic yard.
+- 50 lb bag yields about 0.375 cubic feet, so 72 bags per cubic yard.
+- 40 lb bag yields about 0.30 cubic feet, so 90 bags per cubic yard.
+- 20 kg bag yields about 0.0094 cubic metres, so about 106.5 bags per cubic metre.
 - 25 kg bag yields about 0.0117 cubic metres, so 85 bags per cubic metre.
 - 50 kg bag yields about 0.0235 cubic metres, so 43 bags per cubic metre.
 - 1 cubic yard = 45 bags of 80 lb, 60 bags of 60 lb, 72 bags of 50 lb, 90 bags of 40 lb, 40 bags of 90 lb.
-- 10 x 10 ft slab at 4 inches = 33.3 cubic feet = 1.23 cubic yards = 56 bags of 80 lb.
+- 1 cubic metre of concrete weighs about 2,130 kg, or 2.1 tonnes.
+- 1 cubic yard of concrete weighs about 3,600 lb, or 1.8 US tons.
+- 10 x 10 ft slab at 4 inches = 33.3 cubic feet = 1.23 cubic yards = 56 bags of 80 lb. At 6 inches it is 1.85 cubic yards = 84 bags of 80 lb.
 - 12 x 12 ft slab at 4 inches = 48 cubic feet = 1.78 cubic yards = 80 bags of 80 lb.
-- 20 x 20 ft slab at 4 inches = 133.3 cubic feet = 4.94 cubic yards = 223 bags of 80 lb.
-- 4 inch slab: one 80 lb bag covers 1.8 square feet, which is 0.56 bags per square foot.
-- With a 10% waste allowance a 10 x 10 slab becomes 1.36 cubic yards and 62 bags of 80 lb.
+- 20 x 20 ft slab at 4 inches = 133.3 cubic feet = 4.94 cubic yards = 223 bags of 80 lb. At 6 inches it is 7.41 cubic yards = 334 bags of 80 lb.
+- 20 x 20 ft slab weight: about 17,800 lb at 4 inches, or 26,700 lb at 6 inches.
+- 4 inch slab: one 80 lb bag covers 1.8 square feet, which is 0.56 bags per square foot. One cubic yard covers 81 square feet at 4 inches. The slab weighs about 44 lb per square foot, or 4,440 lb per 100 square feet.
+- With a 10% waste allowance a 10 x 10 slab becomes 1.36 cubic yards and 62 bags of 80 lb. A 10 x 10 slab at 6 inches becomes 2.04 cubic yards and 92 bags of 80 lb.
 - 25 kg bags per cubic metre: 85.2 bags, order 94 with 10% waste. 50 kg: 42.6 bags, order 47. 20 kg: 106.5 bags, order 118.
 - 100 mm slab, one square metre = 0.1 cubic metres = 9 bags of 25 kg, or 10 with waste.
+- Plain cement per cubic metre of concrete: 1:3:6 mix about 220 kg (9 bags of 25 kg or 5 of 50 kg), 1:2:4 mix about 320 kg (13 bags of 25 kg or 7 of 50 kg), 1:1.5:3 mix about 400 kg (16 bags of 25 kg or 8 of 50 kg).
+- Wheelbarrows in 1 cubic metre of concrete: about 16 with a 65 litre barrow, 10 with a 100 litre builder's barrow, 6 with a 170 litre (6 cu ft) barrow.
 - Default waste allowance is 10%, adjustable from 0% to 30%.
 - 4 x 4 post in a 10 inch hole 30 inches deep: 1.15 cubic feet of concrete, 2 bags of 80 lb or 3 bags of 60 lb.
+- 5 x 5 post in a 10 inch hole 30 inches deep: 1.01 cubic feet, 2 bags of 80 lb. In a 12 inch hole 36 inches deep: 1.93 cubic feet, 4 bags of 80 lb.
 - 6 x 6 post in a 12 inch hole 36 inches deep: 1.73 cubic feet, 3 bags of 80 lb.
+- 20 fence posts, 4 x 4 posts in 10 inch holes: 40 bags of 80 lb, or 60 bags of 60 lb.
 - 1 cubic yard of crushed stone weighs about 2,900 lb, or 1.45 US tons. Pea gravel is about 1.42 tons per yard.
+- Gravel bulk densities, dry loose: pea gravel 1,680 kg/m³, crushed stone 1,720 kg/m³, decomposed granite 1,570 kg/m³, river rock 1,600 kg/m³, sand 1,600 kg/m³, topsoil 1,300 kg/m³.
 - 1 cubic yard of gravel covers 81 square feet at 4 inches deep and 324 square feet at 1 inch.
 - 1 cubic yard of mulch covers 324 square feet at 1 inch deep and 108 square feet at 3 inches.
 - 1 cubic yard of mulch is 13.5 bags of 2 cu ft, so buy 14. It is 9 bags of 3 cu ft.
 
 ## Answers to common questions
 
-- How many bags of concrete are in a cubic yard? 45 bags of 80 lb mix, or 60 bags of 60 lb mix.
-- How much concrete for a 10 x 10 slab? 1.23 cubic yards at 4 inches, or 2.04 cubic yards at 6 inches.
+- How many bags of concrete are in a cubic yard? 45 bags of 80 lb mix, 60 bags of 60 lb mix, or 72 bags of 50 lb mix.
+- How many bags of concrete are in a cubic metre? About 106 bags of 20 kg, 85 bags of 25 kg, or 43 bags of 50 kg pre-mixed concrete.
+- How many bags of cement are in 1 cubic metre of concrete? Usually 9 to 16 bags of 25 kg plain cement, depending on the mix, not 85. That is about 320 kg for a 1:2:4 mix.
+- How many wheelbarrows are in 1 cubic metre of concrete? About 10 loads with a standard 100 litre builder's barrow, or 16 loads with a 65 litre garden barrow.
+- How much does a bag of concrete weigh? 20 kg (44 lb), 25 kg (55 lb) or 50 kg (110 lb) in metric; 40 lb, 60 lb or 80 lb in imperial sizes.
+- How much does a cubic yard of concrete weigh? About 3,600 lb, or 1.8 US tons.
+- How much concrete for a 10 x 10 slab? 1.23 cubic yards at 4 inches, 56 bags of 80 lb, or 1.85 cubic yards and 84 bags at 6 inches.
 - How much concrete for a 20 x 20 slab? 4.94 cubic yards at 4 inches, or 7.41 cubic yards at 6 inches.
 - How many bags for a 20 x 20 slab at 4 inches? 223 bags of 80 lb before waste, or 245 bags with 10% added.
 - How many square feet does a bag of concrete cover? At 4 inches thick, one 80 lb bag covers about 1.8 square feet.
+- How many square feet does a yard of concrete cover at 4 inches? 81 square feet.
 - How many 25 kg bags of concrete are in a cubic metre? About 85.2, so buy 94 with a 10% waste allowance.
 - How thick should a slab be? 4 inches for patios and walkways, 5 to 6 inches for driveways.
 - Is bagged concrete cheaper than ready-mix? Under about one cubic yard, usually yes. Above two cubic yards, ready-mix wins on price and speed.
 - How many bags of concrete per fence post? Two bags of 80 lb for a 4 x 4 post in a 10 inch hole 30 inches deep.
+- How much concrete for a 5 x 5 fence post? 2 bags of 80 lb in a 10 inch hole 30 inches deep.
+- How many bags of concrete for 20 fence posts? 40 bags of 80 lb for 4 x 4 posts in 10 inch holes, plus spares.
 - How deep should a fence post hole be? One third of the post length, at least 24 inches, and below the frost line.
 - How many tons is a cubic yard of gravel? About 1.4 US tons, 1.45 for crushed stone.
 - How much gravel for a 40 x 12 ft driveway at 4 inches? 5.93 cubic yards, or 6.52 with 10% waste, about 9.4 US tons.

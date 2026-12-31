@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How PourCalc Calculates Concrete and Material Quantities</title>
-<meta name="description" content="The formulas, bag yields and rounding rules behind every PourCalc calculator, plus the limits of a material estimate and how to check a result by hand.">
+<meta name="description" content="Formulas, bag yields, bulk densities and rounding rules behind the PourCalc concrete, fence post, gravel and mulch calculators.">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://pourcalc.github.io/methodology/">
 <meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="PourCalc">
 <meta property="og:title" content="How PourCalc Calculates Concrete and Material Quantities">
-<meta property="og:description" content="Formulas, bag yields, rounding rules and the limits of a material estimate.">
+<meta property="og:description" content="Formulas, bag yields, bulk densities, rounding rules and the limits of a material estimate.">
 <meta property="og:url" content="https://pourcalc.github.io/methodology/">
 <meta property="og:image" content="https://pourcalc.github.io/assets/og.png">
 <meta property="og:image:width" content="1200">
@@ -65,8 +65,8 @@
       <section>
         <h2>The constants we use</h2>
         <p>
-          These are the only fixed numbers in the concrete calculator. Everything else comes
-          from what you type.
+          These are the only fixed numbers in the concrete and fence post calculators.
+          Everything else comes from what you type.
         </p>
 
         <div class="table-wrap">
@@ -84,8 +84,10 @@
               <tr><td>Cubic metres per cubic foot</td><td>0.0283168</td><td>Imperial to metric conversion</td></tr>
               <tr><td>Yield of an 80 lb bag</td><td>0.60 ft³</td><td>US bag counts</td></tr>
               <tr><td>Yield of a 60 lb bag</td><td>0.45 ft³</td><td>US bag counts</td></tr>
-              <tr><td>Yield of a 25 kg bag</td><td>0.0117 m³</td><td>UK and metric bag counts</td></tr>
-              <tr><td>Yield of a 50 kg bag</td><td>0.0235 m³</td><td>Metric bag counts</td></tr>
+              <tr><td>Yield of a 50 lb bag</td><td>0.375 ft³</td><td>Fence post bag counts</td></tr>
+              <tr><td>Yield of a 20 kg bag</td><td>0.00939 m³</td><td>Fence post and metric bag counts</td></tr>
+              <tr><td>Yield of a 25 kg bag</td><td>0.01174 m³</td><td>UK and metric bag counts</td></tr>
+              <tr><td>Yield of a 50 kg bag</td><td>0.02347 m³</td><td>Metric bag counts</td></tr>
               <tr><td>Concrete density</td><td>about 2,130 kg/m³</td><td>Cross-checking metric bag yields</td></tr>
             </tbody>
           </table>
@@ -94,7 +96,8 @@
         <p style="margin-top:1rem">
           Bag yields come from manufacturer published figures for premixed concrete. A 25 kg
           bag at 2,130 kg/m³ works out to 0.0117 m³, which matches the label yield closely
-          enough for ordering.
+          enough for ordering. The reference pages use the same yields rounded to 0.0094 m³
+          for a 20 kg bag, 0.0117 m³ for 25 kg and 0.0235 m³ for 50 kg.
         </p>
       </section>
 
@@ -112,6 +115,66 @@
           inches to feet: T ÷ 12<br>
           centimetres to metres: T ÷ 100
         </div>
+      </section>
+
+      <section>
+        <h2>Fence post concrete</h2>
+        <p>
+          A fence post displaces some of the hole, so the calculator works out the concrete
+          actually needed: the volume of the cylindrical hole minus the volume of the post below
+          grade. Square posts use their real width, which is 3.5 inches for a nominal 4 x 4 and
+          5.5 inches for a nominal 6 x 6.
+        </p>
+
+        <div class="formula" aria-label="Fence post formulas">
+          hole: π × (diameter ÷ 2)² × depth<br>
+          square post: side × side × depth <span>= post volume</span><br>
+          round post: π × (diameter ÷ 2)² × depth <span>= post volume</span><br>
+          concrete per hole: (hole minus post) × (1 + waste ÷ 100)<br>
+          total bags: round up (posts × per hole ÷ bag yield)
+        </div>
+
+        <p style="margin-top:1rem">
+          The waste allowance is applied per hole, and the final bag count is rounded up once
+          for the whole order. Bag yields are the same as the concrete calculator, with the
+          addition of 50 lb and 20 kg bags.
+        </p>
+      </section>
+
+      <section>
+        <h2>Gravel and mulch</h2>
+        <p>
+          Both calculators start from the same volume formula, add the waste allowance, then
+          turn volume into what a supplier sells. Gravel is sold by weight or in 0.5 ft³ bags,
+          so the result is multiplied by a dry loose bulk density. Mulch is sold by the cubic
+          yard or in 2 ft³ and 3 ft³ bags.
+        </p>
+
+        <div class="table-wrap">
+          <table class="table--constants">
+            <caption>Bulk densities used for gravel, sand and topsoil</caption>
+            <thead>
+              <tr>
+                <th scope="col">Material</th>
+                <th scope="col">Bulk density, dry loose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Pea gravel</td><td>1,680 kg/m³</td></tr>
+              <tr><td>Crushed stone</td><td>1,720 kg/m³</td></tr>
+              <tr><td>Decomposed granite</td><td>1,570 kg/m³</td></tr>
+              <tr><td>River rock</td><td>1,600 kg/m³</td></tr>
+              <tr><td>Sand</td><td>1,600 kg/m³</td></tr>
+              <tr><td>Topsoil</td><td>1,300 kg/m³</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p style="margin-top:1rem">
+          Densities are typical dry loose values. Moisture, compaction and stone size change
+          the real weight, so treat tons and tonnes as estimates and confirm with the supplier
+          when buying by weight.
+        </p>
       </section>
 
       <section>
@@ -160,28 +223,45 @@
       <section>
         <h2>Corrections and updates</h2>
         <p>
-          Formulas are reviewed when a calculator ships and whenever a bag yield changes. This
-          page was last reviewed on
-          <time datetime="2026-12-07">7 December 2026</time>.
+          Formulas are reviewed when a calculator ships and whenever a bag yield or bulk density
+          changes. This page was last reviewed on
+          <time datetime="2026-12-22">22 December 2026</time>.
         </p>
         <p>
-          The concrete calculator is the only tool live at the moment. Gravel, mulch, roof pitch
-          and paint calculators are in progress and will use the same approach: published
-          constants, explicit formulas, and rounding that favours buying slightly more than
-          running short.
+          Four calculators are live: concrete, fence post, gravel and mulch. They all use the
+          same approach: published constants, explicit formulas, and rounding that favours buying
+          slightly more than running short. The concrete calculator is also backed by reference
+          guides for slab sizes, bag counts per cubic yard and per cubic metre, and 4 inch slab
+          coverage.
         </p>
       </section>
 
       <section>
-        <h2>Use the calculator</h2>
+        <h2>Use the calculators</h2>
         <div class="related">
           <a href="../concrete-calculator/">
             <strong>Concrete calculator</strong>
             <span>Cubic yards, cubic metres, bags and cost</span>
           </a>
-          <a href="../concrete-calculator/10x10-slab/">
-            <strong>10 × 10 slab bags</strong>
-            <span>Every thickness from 3 to 8 inches</span>
+          <a href="../concrete-calculator/bags-per-m3/">
+            <strong>Bags of concrete per m³</strong>
+            <span>20, 25 and 50 kg bags, cement bags and wheelbarrows</span>
+          </a>
+          <a href="../concrete-calculator/bags-per-yard/">
+            <strong>Bags of concrete per yard</strong>
+            <span>40 to 90 lb bags, cubic yard weight and pallets</span>
+          </a>
+          <a href="../fence-post-concrete-calculator/">
+            <strong>Fence post concrete calculator</strong>
+            <span>Bags per post and for the whole run</span>
+          </a>
+          <a href="../gravel-calculator/">
+            <strong>Gravel calculator</strong>
+            <span>Driveways, paths and drainage in tons or tonnes</span>
+          </a>
+          <a href="../mulch-calculator/">
+            <strong>Mulch calculator</strong>
+            <span>Beds in cubic yards or bags, with bulk and bag cost</span>
           </a>
         </div>
       </section>
@@ -202,7 +282,7 @@
       <a href="../privacy/">Privacy</a>
       <a href="../terms/">Terms</a>
     </nav>
-    <span>Updated <time datetime="2026-12-07">7 December 2026</time></span>
+    <span>Updated <time datetime="2026-12-22">22 December 2026</time></span>
   </div>
 </footer>
 
@@ -221,8 +301,8 @@
       "@type": "WebPage",
       "url": "https://pourcalc.github.io/methodology/",
       "name": "How PourCalc calculates concrete and material quantities",
-      "description": "Formulas, bag yields, rounding rules and the limits of a material estimate.",
-      "dateModified": "2026-12-07",
+      "description": "Formulas, bag yields, bulk densities, rounding rules and the limits of a material estimate.",
+      "dateModified": "2026-12-22",
       "inLanguage": "en",
       "publisher": {
         "@type": "Organization",
